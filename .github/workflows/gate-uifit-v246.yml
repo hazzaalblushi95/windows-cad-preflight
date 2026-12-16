@@ -24,7 +24,7 @@ jobs:
           python -c "import glob,zipfile; zipfile.ZipFile(glob.glob('src/*.zip')[0]).extractall('C:/delta')"
           python patches/v12/apply_v12.py C:/delta/DeltaEngineering
           git rev-parse HEAD | tee /c/out/source-revision.txt
-          python -c "import glob,hashlib; fs=sorted(sum([glob.glob(p) for p in ['src/*.zip','patches/v7/*.py','patches/v6/*.py','patches/v4/*.py','patches/v3/*.py']],[])); s=''.join(hashlib.sha256(open(f,'rb').read()).hexdigest()+'  '+f+chr(10) for f in fs); open('/c/out/source-revision.txt','a').write(s); print(s)"
+          python -c "import glob,hashlib; fs=sorted(sum([glob.glob(p) for p in ['src/*.zip','patches/v7/*.py','patches/v6/*.py','patches/v4/*.py','patches/v3/*.py']],[])); s=''.join(hashlib.sha256(open(f,'rb').read()).hexdigest()+'  '+f+chr(10) for f in fs); open('C:/out/source-revision.txt','a').write(s); print(s)"
       - name: Apply v16 patches (page layout, label side, contactor marks, on-screen identifiers)
         shell: bash
         run: |
@@ -175,7 +175,7 @@ jobs:
           python -m py_compile $M/assembly_simple.py $M/asm_commands.py && echo assembly patch compile ok
           grep -n "root.Label\|piping.Label\|electrical.Label" $M/core.py
           python -m py_compile $M/drafting.py $M/parts_library.py $M/fittings_library.py $M/library_commands.py $M/ar_dict.py $M/ar_dict2.py $M/ar_dict3.py $M/ar_dict4.py $M/ar_dict5.py $M/ar_props.py $M/ar_layer.py $M/core.py $M/fittings3d.py $M/fit_commands.py $M/brand.py $M/equipment3d.py $M/eq_commands.py $M/threads3d.py $M/thr_commands.py $M/gui.py $M/export.py && echo v17 patches compile ok
-          python -c "import hashlib; fs=('$M/drafting.py $M/parts_library.py $M/fittings_library.py').split(); s=''.join(hashlib.sha256(open(f,'rb').read()).hexdigest()+'  '+f+chr(10) for f in fs); open('/c/out/source-revision.txt','a').write(s); print(s)"
+          python -c "import hashlib; fs=('$M/drafting.py $M/parts_library.py $M/fittings_library.py').split(); s=''.join(hashlib.sha256(open(f,'rb').read()).hexdigest()+'  '+f+chr(10) for f in fs); open('C:/out/source-revision.txt','a').write(s); print(s)"
       - name: Apply the v240 pump catalogue patch set (unchanged files) to build v246
         shell: bash
         run: |
