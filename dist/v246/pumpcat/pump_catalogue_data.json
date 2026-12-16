@@ -1,0 +1,1353 @@
+{
+ "catalogue": "Delta pump catalogue",
+ "version": "1",
+ "built": "2026-12-06",
+ "units": {
+  "q_m3s": "m3/s, exactly as published in the source record",
+  "dp_pa": "Pa, exactly as published in the source record",
+  "power_w": "W, exactly as published in the source record (shaft power: powerOrEfficiencyIsHydraulic=false in the source)"
+ },
+ "head_conversion": {
+  "formula": "h_m = dp_pa / (rho * g)",
+  "rho": 998.2,
+  "g": 9.81,
+  "note": "water at 20 C; arithmetic on the published pressure, not new curve data"
+ },
+ "pumps": [
+  {
+   "id": "wilo-cronoline-il-80-220-4-4",
+   "record": "CronolineIL80slash220dash4slash4",
+   "name": "Wilo Cronoline-IL 80/220-4/4",
+   "name_ar": "ويلو كرونولاين-IL 80/220-4/4",
+   "family": "Cronoline",
+   "curve_status": "published",
+   "n_points": 10,
+   "q_m3s": [
+    0.00303454715219,
+    0.00578898225957,
+    0.00863678804855,
+    0.0113912231559,
+    0.0146125116713,
+    0.0181605975724,
+    0.0214285714286,
+    0.0248366013072,
+    0.0274042950514,
+    0.0282446311858
+   ],
+   "dp_pa": [
+    168215.17064,
+    166653.242326,
+    164291.843595,
+    161128.282627,
+    154367.77774,
+    142807.085577,
+    128439.498542,
+    108468.216086,
+    92889.3102384,
+    86895.3009775
+   ],
+   "power_w": [
+    1905.29339941,
+    2202.03582759,
+    2548.86483304,
+    2812.07908132,
+    3146.06691483,
+    3435.07911022,
+    3592.75276695,
+    3710.09774539,
+    3774.78991597,
+    3793.34692457
+   ],
+   "h_m": [
+    17.178237,
+    17.018732,
+    16.777584,
+    16.45452,
+    15.764133,
+    14.583548,
+    13.116321,
+    11.076841,
+    9.485914,
+    8.873802
+   ],
+   "npshr_m": null,
+   "speed_rpm": null,
+   "provenance": {
+    "source_1": {
+     "name": "Modelica Buildings Library (LBNL)",
+     "record_url": "https://raw.githubusercontent.com/lbl-srg/modelica-buildings/master/Buildings/Fluid/Movers/Data/Pumps/Wilo/CronolineIL80slash220dash4slash4.mo",
+     "licence": "BSD-3-Clause",
+     "licence_url": "https://raw.githubusercontent.com/lbl-srg/modelica-buildings/master/Buildings/legal.html",
+     "licence_statement_url": "https://raw.githubusercontent.com/lbl-srg/modelica-buildings/master/README.md"
+    },
+    "source_2": {
+     "name": "AixLib (RWTH Aachen)",
+     "record_url": "https://raw.githubusercontent.com/RWTH-EBC/AixLib/main/AixLib/Fluid/Movers/Data/Pumps/Wilo/CronolineIL80slash220dash4slash4.mo",
+     "licence": "BSD-3-Clause"
+    },
+    "manufacturer_datasheet_cited_in_source": "http://productfinder.wilo.com/com/en/c000000220003ab4800010023/_000000100002c2550002003a/product.html",
+    "retrieved": "2026-12-06",
+    "agreement": "the two fetched records print identical arrays (compared 2026-12-06)",
+    "npshr": "no published NPSHr curve in the two sources, so no NPSHr value is stored"
+   }
+  },
+  {
+   "id": "wilo-stratos-25-1-4",
+   "record": "Stratos25slash1to4",
+   "name": "Wilo Stratos 25/1-4",
+   "name_ar": "ويلو ستراتوس 25/1-4",
+   "family": "Stratos",
+   "curve_status": "published",
+   "n_points": 9,
+   "q_m3s": [
+    5.55555555556e-07,
+    0.000402190923318,
+    0.00052269170579,
+    0.000643192488263,
+    0.000752738654147,
+    0.000866979655712,
+    0.000973395931142,
+    0.00108607198748,
+    0.00115962441315
+   ],
+   "dp_pa": [
+    17066.9518717,
+    16997.0053476,
+    16437.4331551,
+    15528.1283422,
+    14408.9839572,
+    13149.9465241,
+    11681.0695187,
+    9932.40641711,
+    8533.47593583
+   ],
+   "power_w": [
+    14.2085618951,
+    21.2596204596,
+    23.3573239437,
+    25.1349149442,
+    26.581943662,
+    27.9121571534,
+    28.8498841148,
+    29.4981726255,
+    29.7520982304
+   ],
+   "h_m": [
+    1.742888,
+    1.735745,
+    1.678601,
+    1.585742,
+    1.471454,
+    1.342881,
+    1.192878,
+    1.014303,
+    0.871444
+   ],
+   "npshr_m": null,
+   "speed_rpm": null,
+   "provenance": {
+    "source_1": {
+     "name": "Modelica Buildings Library (LBNL)",
+     "record_url": "https://raw.githubusercontent.com/lbl-srg/modelica-buildings/master/Buildings/Fluid/Movers/Data/Pumps/Wilo/Stratos25slash1to4.mo",
+     "licence": "BSD-3-Clause",
+     "licence_url": "https://raw.githubusercontent.com/lbl-srg/modelica-buildings/master/Buildings/legal.html",
+     "licence_statement_url": "https://raw.githubusercontent.com/lbl-srg/modelica-buildings/master/README.md"
+    },
+    "source_2": {
+     "name": "AixLib (RWTH Aachen)",
+     "record_url": "https://raw.githubusercontent.com/RWTH-EBC/AixLib/main/AixLib/Fluid/Movers/Data/Pumps/Wilo/Stratos25slash1to4.mo",
+     "licence": "BSD-3-Clause"
+    },
+    "manufacturer_datasheet_cited_in_source": "http://productfinder.wilo.com/en/COM/product/0000000e000379df0002003a/fc_product_datasheet",
+    "retrieved": "2026-12-06",
+    "agreement": "the two fetched records print identical arrays (compared 2026-12-06)",
+    "npshr": "no published NPSHr curve in the two sources, so no NPSHr value is stored"
+   }
+  },
+  {
+   "id": "wilo-stratos-25-1-6",
+   "record": "Stratos25slash1to6",
+   "name": "Wilo Stratos 25/1-6",
+   "name_ar": "ويلو ستراتوس 25/1-6",
+   "family": "Stratos",
+   "curve_status": "published",
+   "n_points": 8,
+   "q_m3s": [
+    8.4618254914e-06,
+    0.000274485730449,
+    0.000555832400486,
+    0.000837082776634,
+    0.00110292011218,
+    0.00138657181719,
+    0.00166761756882,
+    0.00187198329301
+   ],
+   "dp_pa": [
+    34808.1176471,
+    34738.9411765,
+    34508.1176471,
+    32430.7058824,
+    29083.7647059,
+    24005.6470588,
+    18004.2352941,
+    13041.5294118
+   ],
+   "power_w": [
+    27.7850423935,
+    35.9020280633,
+    46.212011386,
+    55.5493899809,
+    62.3704820257,
+    68.7045763872,
+    73.3263927089,
+    75.1773568358
+   ],
+   "h_m": [
+    3.554626,
+    3.547562,
+    3.52399,
+    3.311844,
+    2.970052,
+    2.451471,
+    1.838604,
+    1.331809
+   ],
+   "npshr_m": null,
+   "speed_rpm": null,
+   "provenance": {
+    "source_1": {
+     "name": "Modelica Buildings Library (LBNL)",
+     "record_url": "https://raw.githubusercontent.com/lbl-srg/modelica-buildings/master/Buildings/Fluid/Movers/Data/Pumps/Wilo/Stratos25slash1to6.mo",
+     "licence": "BSD-3-Clause",
+     "licence_url": "https://raw.githubusercontent.com/lbl-srg/modelica-buildings/master/Buildings/legal.html",
+     "licence_statement_url": "https://raw.githubusercontent.com/lbl-srg/modelica-buildings/master/README.md"
+    },
+    "source_2": {
+     "name": "AixLib (RWTH Aachen)",
+     "record_url": "https://raw.githubusercontent.com/RWTH-EBC/AixLib/main/AixLib/Fluid/Movers/Data/Pumps/Wilo/Stratos25slash1to6.mo",
+     "licence": "BSD-3-Clause"
+    },
+    "manufacturer_datasheet_cited_in_source": null,
+    "retrieved": "2026-12-06",
+    "agreement": "the two fetched records print identical arrays (compared 2026-12-06)",
+    "npshr": "no published NPSHr curve in the two sources, so no NPSHr value is stored"
+   }
+  },
+  {
+   "id": "wilo-stratos-25-1-8",
+   "record": "Stratos25slash1to8",
+   "name": "Wilo Stratos 25/1-8",
+   "name_ar": "ويلو ستراتوس 25/1-8",
+   "family": "Stratos",
+   "curve_status": "published",
+   "n_points": 8,
+   "q_m3s": [
+    2.66111582909e-06,
+    0.000621486635037,
+    0.000887056469533,
+    0.0011525489114,
+    0.00140859349908,
+    0.00168018209891,
+    0.00191740837085,
+    0.00219831980599
+   ],
+   "dp_pa": [
+    50002.7035151,
+    49603.919395,
+    47783.2940685,
+    44505.1908368,
+    39882.6694921,
+    33688.9797121,
+    27835.1000463,
+    20631.4409942
+   ],
+   "power_w": [
+    42.7878285797,
+    72.7712666315,
+    87.0576021552,
+    99.7562542248,
+    108.565085499,
+    117.461493336,
+    123.188074537,
+    128.511579716
+   ],
+   "h_m": [
+    5.106307,
+    5.065583,
+    4.879659,
+    4.544898,
+    4.072843,
+    3.440339,
+    2.842538,
+    2.106895
+   ],
+   "npshr_m": null,
+   "speed_rpm": null,
+   "provenance": {
+    "source_1": {
+     "name": "Modelica Buildings Library (LBNL)",
+     "record_url": "https://raw.githubusercontent.com/lbl-srg/modelica-buildings/master/Buildings/Fluid/Movers/Data/Pumps/Wilo/Stratos25slash1to8.mo",
+     "licence": "BSD-3-Clause",
+     "licence_url": "https://raw.githubusercontent.com/lbl-srg/modelica-buildings/master/Buildings/legal.html",
+     "licence_statement_url": "https://raw.githubusercontent.com/lbl-srg/modelica-buildings/master/README.md"
+    },
+    "source_2": {
+     "name": "AixLib (RWTH Aachen)",
+     "record_url": "https://raw.githubusercontent.com/RWTH-EBC/AixLib/main/AixLib/Fluid/Movers/Data/Pumps/Wilo/Stratos25slash1to8.mo",
+     "licence": "BSD-3-Clause"
+    },
+    "manufacturer_datasheet_cited_in_source": "http://productfinder.wilo.com/en/COM/product/0000000e000379df0002003a/fc_product_datasheet",
+    "retrieved": "2026-12-06",
+    "agreement": "the two fetched records print identical arrays (compared 2026-12-06)",
+    "npshr": "no published NPSHr curve in the two sources, so no NPSHr value is stored"
+   }
+  },
+  {
+   "id": "wilo-stratos-30-1-4",
+   "record": "Stratos30slash1to4",
+   "name": "Wilo Stratos 30/1-4",
+   "name_ar": "ويلو ستراتوس 30/1-4",
+   "family": "Stratos",
+   "curve_status": "published",
+   "n_points": 9,
+   "q_m3s": [
+    5.55555555556e-07,
+    0.000402190923318,
+    0.00052269170579,
+    0.000643192488263,
+    0.000752738654147,
+    0.000866979655712,
+    0.000973395931142,
+    0.00108607198748,
+    0.00115962441315
+   ],
+   "dp_pa": [
+    17066.9518717,
+    16997.0053476,
+    16437.4331551,
+    15528.1283422,
+    14408.9839572,
+    13149.9465241,
+    11681.0695187,
+    9932.40641711,
+    8533.47593583
+   ],
+   "power_w": [
+    14.2085618951,
+    21.2596204596,
+    23.3573239437,
+    25.1349149442,
+    26.581943662,
+    27.9121571534,
+    28.8498841148,
+    29.4981726255,
+    29.7520982304
+   ],
+   "h_m": [
+    1.742888,
+    1.735745,
+    1.678601,
+    1.585742,
+    1.471454,
+    1.342881,
+    1.192878,
+    1.014303,
+    0.871444
+   ],
+   "npshr_m": null,
+   "speed_rpm": null,
+   "provenance": {
+    "source_1": {
+     "name": "Modelica Buildings Library (LBNL)",
+     "record_url": "https://raw.githubusercontent.com/lbl-srg/modelica-buildings/master/Buildings/Fluid/Movers/Data/Pumps/Wilo/Stratos30slash1to4.mo",
+     "licence": "BSD-3-Clause",
+     "licence_url": "https://raw.githubusercontent.com/lbl-srg/modelica-buildings/master/Buildings/legal.html",
+     "licence_statement_url": "https://raw.githubusercontent.com/lbl-srg/modelica-buildings/master/README.md"
+    },
+    "source_2": {
+     "name": "AixLib (RWTH Aachen)",
+     "record_url": "https://raw.githubusercontent.com/RWTH-EBC/AixLib/main/AixLib/Fluid/Movers/Data/Pumps/Wilo/Stratos30slash1to4.mo",
+     "licence": "BSD-3-Clause"
+    },
+    "manufacturer_datasheet_cited_in_source": "http://productfinder.wilo.com/en/COM/product/0000000e000379df0002003a/fc_product_datasheet",
+    "retrieved": "2026-12-06",
+    "agreement": "the two fetched records print identical arrays (compared 2026-12-06)",
+    "npshr": "no published NPSHr curve in the two sources, so no NPSHr value is stored"
+   }
+  },
+  {
+   "id": "wilo-stratos-30-1-8",
+   "record": "Stratos30slash1to8",
+   "name": "Wilo Stratos 30/1-8",
+   "name_ar": "ويلو ستراتوس 30/1-8",
+   "family": "Stratos",
+   "curve_status": "published",
+   "n_points": 8,
+   "q_m3s": [
+    2.66111582909e-06,
+    0.000621486635037,
+    0.000887056469533,
+    0.0011525489114,
+    0.00140859349908,
+    0.00168018209891,
+    0.00191740837085,
+    0.00219831980599
+   ],
+   "dp_pa": [
+    50002.7035151,
+    49603.919395,
+    47783.2940685,
+    44505.1908368,
+    39882.6694921,
+    33688.9797121,
+    27835.1000463,
+    20631.4409942
+   ],
+   "power_w": [
+    42.7878285797,
+    72.7712666315,
+    87.0576021552,
+    99.7562542248,
+    108.565085499,
+    117.461493336,
+    123.188074537,
+    128.511579716
+   ],
+   "h_m": [
+    5.106307,
+    5.065583,
+    4.879659,
+    4.544898,
+    4.072843,
+    3.440339,
+    2.842538,
+    2.106895
+   ],
+   "npshr_m": null,
+   "speed_rpm": null,
+   "provenance": {
+    "source_1": {
+     "name": "Modelica Buildings Library (LBNL)",
+     "record_url": "https://raw.githubusercontent.com/lbl-srg/modelica-buildings/master/Buildings/Fluid/Movers/Data/Pumps/Wilo/Stratos30slash1to8.mo",
+     "licence": "BSD-3-Clause",
+     "licence_url": "https://raw.githubusercontent.com/lbl-srg/modelica-buildings/master/Buildings/legal.html",
+     "licence_statement_url": "https://raw.githubusercontent.com/lbl-srg/modelica-buildings/master/README.md"
+    },
+    "source_2": {
+     "name": "AixLib (RWTH Aachen)",
+     "record_url": "https://raw.githubusercontent.com/RWTH-EBC/AixLib/main/AixLib/Fluid/Movers/Data/Pumps/Wilo/Stratos30slash1to8.mo",
+     "licence": "BSD-3-Clause"
+    },
+    "manufacturer_datasheet_cited_in_source": "http://productfinder.wilo.com/en/COM/product/0000000e000379df0002003a/fc_product_datasheet",
+    "retrieved": "2026-12-06",
+    "agreement": "the two fetched records print identical arrays (compared 2026-12-06)",
+    "npshr": "no published NPSHr curve in the two sources, so no NPSHr value is stored"
+   }
+  },
+  {
+   "id": "wilo-stratos-32-1-12",
+   "record": "Stratos32slash1to12",
+   "name": "Wilo Stratos 32/1-12",
+   "name_ar": "ويلو ستراتوس 32/1-12",
+   "family": "Stratos",
+   "curve_status": "published",
+   "n_points": 9,
+   "q_m3s": [
+    2.11830535572e-05,
+    0.000167865707434,
+    0.000700939248601,
+    0.0012450039968,
+    0.00177258193445,
+    0.00227268185452,
+    0.00272332134293,
+    0.00312450039968,
+    0.00345423661071
+   ],
+   "dp_pa": [
+    59279.4925671,
+    59115.2927989,
+    59000.1476354,
+    57351.238791,
+    54446.2693068,
+    50284.7374612,
+    44865.6398104,
+    38328.4550274,
+    32066.9663984
+   ],
+   "power_w": [
+    103.427852653,
+    110.225580543,
+    135.414121033,
+    162.955749719,
+    191.043411366,
+    216.051565678,
+    230.204882307,
+    236.346847436,
+    239.552825212
+   ],
+   "h_m": [
+    6.053658,
+    6.03689,
+    6.025131,
+    5.856744,
+    5.560087,
+    5.135108,
+    4.581707,
+    3.914125,
+    3.274698
+   ],
+   "npshr_m": null,
+   "speed_rpm": null,
+   "provenance": {
+    "source_1": {
+     "name": "Modelica Buildings Library (LBNL)",
+     "record_url": "https://raw.githubusercontent.com/lbl-srg/modelica-buildings/master/Buildings/Fluid/Movers/Data/Pumps/Wilo/Stratos32slash1to12.mo",
+     "licence": "BSD-3-Clause",
+     "licence_url": "https://raw.githubusercontent.com/lbl-srg/modelica-buildings/master/Buildings/legal.html",
+     "licence_statement_url": "https://raw.githubusercontent.com/lbl-srg/modelica-buildings/master/README.md"
+    },
+    "source_2": {
+     "name": "AixLib (RWTH Aachen)",
+     "record_url": "https://raw.githubusercontent.com/RWTH-EBC/AixLib/main/AixLib/Fluid/Movers/Data/Pumps/Wilo/Stratos32slash1to12.mo",
+     "licence": "BSD-3-Clause"
+    },
+    "manufacturer_datasheet_cited_in_source": "http://productfinder.wilo.com/en/COM/product/0000000e000379df0002003a/fc_product_datasheet",
+    "retrieved": "2026-12-06",
+    "agreement": "the two fetched records print identical arrays (compared 2026-12-06)",
+    "npshr": "no published NPSHr curve in the two sources, so no NPSHr value is stored"
+   }
+  },
+  {
+   "id": "wilo-stratos-40-1-12",
+   "record": "Stratos40slash1to12",
+   "name": "Wilo Stratos 40/1-12",
+   "name_ar": "ويلو ستراتوس 40/1-12",
+   "family": "Stratos",
+   "curve_status": "published",
+   "n_points": 8,
+   "q_m3s": [
+    2.05415499533e-05,
+    0.0012380952381,
+    0.00197759103641,
+    0.00261998132586,
+    0.00315779645191,
+    0.00385247432306,
+    0.00436788048553,
+    0.00493557422969
+   ],
+   "dp_pa": [
+    78528.2698296,
+    78278.944236,
+    77854.9591567,
+    74108.1678158,
+    68408.8742011,
+    57809.9050693,
+    48393.0944907,
+    37408.2956474
+   ],
+   "power_w": [
+    195.711338777,
+    254.50525152,
+    302.203269367,
+    339.387400348,
+    367.008331835,
+    392.162896856,
+    397.658764999,
+    404.489181997
+   ],
+   "h_m": [
+    8.019355,
+    7.993894,
+    7.950596,
+    7.567972,
+    6.985956,
+    5.903583,
+    4.941933,
+    3.820158
+   ],
+   "npshr_m": null,
+   "speed_rpm": null,
+   "provenance": {
+    "source_1": {
+     "name": "Modelica Buildings Library (LBNL)",
+     "record_url": "https://raw.githubusercontent.com/lbl-srg/modelica-buildings/master/Buildings/Fluid/Movers/Data/Pumps/Wilo/Stratos40slash1to12.mo",
+     "licence": "BSD-3-Clause",
+     "licence_url": "https://raw.githubusercontent.com/lbl-srg/modelica-buildings/master/Buildings/legal.html",
+     "licence_statement_url": "https://raw.githubusercontent.com/lbl-srg/modelica-buildings/master/README.md"
+    },
+    "source_2": {
+     "name": "AixLib (RWTH Aachen)",
+     "record_url": "https://raw.githubusercontent.com/RWTH-EBC/AixLib/main/AixLib/Fluid/Movers/Data/Pumps/Wilo/Stratos40slash1to12.mo",
+     "licence": "BSD-3-Clause"
+    },
+    "manufacturer_datasheet_cited_in_source": "http://productfinder.wilo.com/en/COM/product/0000000e000379df0002003a/fc_product_datasheet",
+    "retrieved": "2026-12-06",
+    "agreement": "the two fetched records print identical arrays (compared 2026-12-06)",
+    "npshr": "no published NPSHr curve in the two sources, so no NPSHr value is stored"
+   }
+  },
+  {
+   "id": "wilo-stratos-40-1-8",
+   "record": "Stratos40slash1to8",
+   "name": "Wilo Stratos 40/1-8",
+   "name_ar": "ويلو ستراتوس 40/1-8",
+   "family": "Stratos",
+   "curve_status": "published",
+   "n_points": 7,
+   "q_m3s": [
+    4.03163741226e-06,
+    0.00188290448506,
+    0.00245068662086,
+    0.00286231420438,
+    0.00325508173616,
+    0.00357919645424,
+    0.00394696189973
+   ],
+   "dp_pa": [
+    50361.3292164,
+    50002.6907452,
+    46761.3220062,
+    42267.4693149,
+    36095.691563,
+    30066.6880748,
+    23476.280464
+   ],
+   "power_w": [
+    99.4470603052,
+    175.709481933,
+    197.426392754,
+    209.437047607,
+    213.2290948,
+    215.740841723,
+    218.557203232
+   ],
+   "h_m": [
+    5.14293,
+    5.106306,
+    4.775295,
+    4.31638,
+    3.686114,
+    3.070429,
+    2.397412
+   ],
+   "npshr_m": null,
+   "speed_rpm": null,
+   "provenance": {
+    "source_1": {
+     "name": "Modelica Buildings Library (LBNL)",
+     "record_url": "https://raw.githubusercontent.com/lbl-srg/modelica-buildings/master/Buildings/Fluid/Movers/Data/Pumps/Wilo/Stratos40slash1to8.mo",
+     "licence": "BSD-3-Clause",
+     "licence_url": "https://raw.githubusercontent.com/lbl-srg/modelica-buildings/master/Buildings/legal.html",
+     "licence_statement_url": "https://raw.githubusercontent.com/lbl-srg/modelica-buildings/master/README.md"
+    },
+    "source_2": {
+     "name": "AixLib (RWTH Aachen)",
+     "record_url": "https://raw.githubusercontent.com/RWTH-EBC/AixLib/main/AixLib/Fluid/Movers/Data/Pumps/Wilo/Stratos40slash1to8.mo",
+     "licence": "BSD-3-Clause"
+    },
+    "manufacturer_datasheet_cited_in_source": "http://productfinder.wilo.com/en/COM/product/0000000e000379df0002003a/fc_product_datasheet",
+    "retrieved": "2026-12-06",
+    "agreement": "the two fetched records print identical arrays (compared 2026-12-06)",
+    "npshr": "no published NPSHr curve in the two sources, so no NPSHr value is stored"
+   }
+  },
+  {
+   "id": "wilo-stratos-50-1-12",
+   "record": "Stratos50slash1to12",
+   "name": "Wilo Stratos 50/1-12",
+   "name_ar": "ويلو ستراتوس 50/1-12",
+   "family": "Stratos",
+   "curve_status": "published",
+   "n_points": 9,
+   "q_m3s": [
+    5.55555555556e-07,
+    0.00209948320413,
+    0.00303617571059,
+    0.00389750215332,
+    0.0046188630491,
+    0.00546942291128,
+    0.00621231696813,
+    0.00695521102498,
+    0.00755813953488
+   ],
+   "dp_pa": [
+    74298.6885246,
+    74154.3248189,
+    73404.0823485,
+    70722.2584827,
+    66879.2916508,
+    59372.6282882,
+    49547.6683187,
+    37985.8558902,
+    27964.6709874
+   ],
+   "power_w": [
+    205.291823945,
+    337.504763698,
+    400.584905585,
+    453.68913657,
+    488.040727585,
+    515.872422868,
+    528.307902115,
+    531.276246541,
+    523.90128749
+   ],
+   "h_m": [
+    7.587428,
+    7.572685,
+    7.49607,
+    7.222201,
+    6.829754,
+    6.063169,
+    5.059838,
+    3.879139,
+    2.855769
+   ],
+   "npshr_m": null,
+   "speed_rpm": null,
+   "provenance": {
+    "source_1": {
+     "name": "Modelica Buildings Library (LBNL)",
+     "record_url": "https://raw.githubusercontent.com/lbl-srg/modelica-buildings/master/Buildings/Fluid/Movers/Data/Pumps/Wilo/Stratos50slash1to12.mo",
+     "licence": "BSD-3-Clause",
+     "licence_url": "https://raw.githubusercontent.com/lbl-srg/modelica-buildings/master/Buildings/legal.html",
+     "licence_statement_url": "https://raw.githubusercontent.com/lbl-srg/modelica-buildings/master/README.md"
+    },
+    "source_2": {
+     "name": "AixLib (RWTH Aachen)",
+     "record_url": "https://raw.githubusercontent.com/RWTH-EBC/AixLib/main/AixLib/Fluid/Movers/Data/Pumps/Wilo/Stratos50slash1to12.mo",
+     "licence": "BSD-3-Clause"
+    },
+    "manufacturer_datasheet_cited_in_source": "http://productfinder.wilo.com/en/COM/product/0000000e000379df0002003a/fc_product_datasheet",
+    "retrieved": "2026-12-06",
+    "agreement": "the two fetched records print identical arrays (compared 2026-12-06)",
+    "npshr": "no published NPSHr curve in the two sources, so no NPSHr value is stored"
+   }
+  },
+  {
+   "id": "wilo-stratos-80-1-12",
+   "record": "Stratos80slash1to12",
+   "name": "Wilo Stratos 80/1-12",
+   "name_ar": "ويلو ستراتوس 80/1-12",
+   "family": "Stratos",
+   "curve_status": "published",
+   "n_points": 9,
+   "q_m3s": [
+    8.79043600562e-06,
+    0.00277777777778,
+    0.00556874120956,
+    0.00776635021097,
+    0.00978815049226,
+    0.0113484528833,
+    0.0127329465541,
+    0.013985583685,
+    0.0154360056259
+   ],
+   "dp_pa": [
+    78355.8975904,
+    78243.6144578,
+    78054.5060241,
+    75596.0963855,
+    70490.1686747,
+    63682.2650602,
+    55361.4939759,
+    45527.8554217,
+    30966.5060241
+   ],
+   "power_w": [
+    437.425146701,
+    588.954435301,
+    792.603370491,
+    931.705429399,
+    1048.15648043,
+    1115.77190985,
+    1154.92222088,
+    1171.51603429,
+    1166.47479929
+   ],
+   "h_m": [
+    8.001753,
+    7.990286,
+    7.970974,
+    7.71992,
+    7.198499,
+    6.503272,
+    5.65355,
+    4.649333,
+    3.162319
+   ],
+   "npshr_m": null,
+   "speed_rpm": null,
+   "provenance": {
+    "source_1": {
+     "name": "Modelica Buildings Library (LBNL)",
+     "record_url": "https://raw.githubusercontent.com/lbl-srg/modelica-buildings/master/Buildings/Fluid/Movers/Data/Pumps/Wilo/Stratos80slash1to12.mo",
+     "licence": "BSD-3-Clause",
+     "licence_url": "https://raw.githubusercontent.com/lbl-srg/modelica-buildings/master/Buildings/legal.html",
+     "licence_statement_url": "https://raw.githubusercontent.com/lbl-srg/modelica-buildings/master/README.md"
+    },
+    "source_2": {
+     "name": "AixLib (RWTH Aachen)",
+     "record_url": "https://raw.githubusercontent.com/RWTH-EBC/AixLib/main/AixLib/Fluid/Movers/Data/Pumps/Wilo/Stratos80slash1to12.mo",
+     "licence": "BSD-3-Clause"
+    },
+    "manufacturer_datasheet_cited_in_source": "http://productfinder.wilo.com/en/COM/product/0000000e000379df0002003a/fc_product_datasheet",
+    "retrieved": "2026-12-06",
+    "agreement": "the two fetched records print identical arrays (compared 2026-12-06)",
+    "npshr": "no published NPSHr curve in the two sources, so no NPSHr value is stored"
+   }
+  },
+  {
+   "id": "wilo-tops-25-10",
+   "record": "TopS25slash10",
+   "name": "Wilo-Top-S 25/10",
+   "name_ar": "ويلو توب-إس 25/10",
+   "family": "TopS",
+   "curve_status": "published",
+   "n_points": 11,
+   "q_m3s": [
+    3.51617440225e-06,
+    0.000523909985935,
+    0.000847398030942,
+    0.00115682137834,
+    0.00148382559775,
+    0.00177918424754,
+    0.00206047819972,
+    0.00229254571027,
+    0.0025,
+    0.00271097046414,
+    0.00282700421941
+   ],
+   "dp_pa": [
+    110125.414283,
+    106765.16619,
+    100392.787862,
+    92220.6199738,
+    81651.34693,
+    70879.932776,
+    60307.3708281,
+    50930.4520427,
+    41152.0339559,
+    29575.0912725,
+    22388.3296727
+   ],
+   "power_w": [
+    192.787993617,
+    238.762280675,
+    272.937843988,
+    301.381574494,
+    326.18493197,
+    344.613937245,
+    359.220335761,
+    369.040720135,
+    376.979332273,
+    382.887700535,
+    382.887700535
+   ],
+   "h_m": [
+    11.246075,
+    10.902925,
+    10.252173,
+    9.417627,
+    8.338286,
+    7.238302,
+    6.158626,
+    5.201049,
+    4.202471,
+    3.020227,
+    2.28631
+   ],
+   "npshr_m": null,
+   "speed_rpm": null,
+   "provenance": {
+    "source_1": {
+     "name": "Modelica Buildings Library (LBNL)",
+     "record_url": "https://raw.githubusercontent.com/lbl-srg/modelica-buildings/master/Buildings/Fluid/Movers/Data/Pumps/Wilo/TopS25slash10.mo",
+     "licence": "BSD-3-Clause",
+     "licence_url": "https://raw.githubusercontent.com/lbl-srg/modelica-buildings/master/Buildings/legal.html",
+     "licence_statement_url": "https://raw.githubusercontent.com/lbl-srg/modelica-buildings/master/README.md"
+    },
+    "source_2": {
+     "name": "AixLib (RWTH Aachen)",
+     "record_url": "https://raw.githubusercontent.com/RWTH-EBC/AixLib/main/AixLib/Fluid/Movers/Data/Pumps/Wilo/TopS25slash10.mo",
+     "licence": "BSD-3-Clause"
+    },
+    "manufacturer_datasheet_cited_in_source": "http://productfinder.wilo.com/en/COM/product/0000001000029c210002003a/fc_product_datasheet",
+    "retrieved": "2026-12-06",
+    "agreement": "the two fetched records print identical arrays (compared 2026-12-06)",
+    "npshr": "no published NPSHr curve in the two sources, so no NPSHr value is stored"
+   }
+  },
+  {
+   "id": "wilo-tops-30-10",
+   "record": "TopS30slash10",
+   "name": "Wilo-Top-S 30/10",
+   "name_ar": "ويلو توب-إس 30/10",
+   "family": "TopS",
+   "curve_status": "published",
+   "n_points": 11,
+   "q_m3s": [
+    3.51617440225e-06,
+    0.000523909985935,
+    0.000847398030942,
+    0.00115682137834,
+    0.00148382559775,
+    0.00177918424754,
+    0.00206047819972,
+    0.00229254571027,
+    0.0025,
+    0.00271097046414,
+    0.00282700421941
+   ],
+   "dp_pa": [
+    110125.414283,
+    106765.16619,
+    100392.787862,
+    92220.6199738,
+    81651.34693,
+    70879.932776,
+    60307.3708281,
+    50930.4520427,
+    41152.0339559,
+    29575.0912725,
+    22388.3296727
+   ],
+   "power_w": [
+    192.787993617,
+    238.762280675,
+    272.937843988,
+    301.381574494,
+    326.18493197,
+    344.613937245,
+    359.220335761,
+    369.040720135,
+    376.979332273,
+    382.887700535,
+    382.887700535
+   ],
+   "h_m": [
+    11.246075,
+    10.902925,
+    10.252173,
+    9.417627,
+    8.338286,
+    7.238302,
+    6.158626,
+    5.201049,
+    4.202471,
+    3.020227,
+    2.28631
+   ],
+   "npshr_m": null,
+   "speed_rpm": null,
+   "provenance": {
+    "source_1": {
+     "name": "Modelica Buildings Library (LBNL)",
+     "record_url": "https://raw.githubusercontent.com/lbl-srg/modelica-buildings/master/Buildings/Fluid/Movers/Data/Pumps/Wilo/TopS30slash10.mo",
+     "licence": "BSD-3-Clause",
+     "licence_url": "https://raw.githubusercontent.com/lbl-srg/modelica-buildings/master/Buildings/legal.html",
+     "licence_statement_url": "https://raw.githubusercontent.com/lbl-srg/modelica-buildings/master/README.md"
+    },
+    "source_2": {
+     "name": "AixLib (RWTH Aachen)",
+     "record_url": "https://raw.githubusercontent.com/RWTH-EBC/AixLib/main/AixLib/Fluid/Movers/Data/Pumps/Wilo/TopS30slash10.mo",
+     "licence": "BSD-3-Clause"
+    },
+    "manufacturer_datasheet_cited_in_source": "http://productfinder.wilo.com/en/COM/product/00000009000287740001003a/fc_product_datasheet",
+    "retrieved": "2026-12-06",
+    "agreement": "the two fetched records print identical arrays (compared 2026-12-06)",
+    "npshr": "no published NPSHr curve in the two sources, so no NPSHr value is stored"
+   }
+  },
+  {
+   "id": "wilo-tops-30-5",
+   "record": "TopS30slash5",
+   "name": "Wilo-Top-S 30/5",
+   "name_ar": "ويلو توب-إس 30/5",
+   "family": "TopS",
+   "curve_status": "published",
+   "n_points": 10,
+   "q_m3s": [
+    4.24448217317e-06,
+    0.000275419732126,
+    0.000501792114695,
+    0.000688077721185,
+    0.000827202414639,
+    0.00101584606678,
+    0.0011714770798,
+    0.00132710809281,
+    0.00148981324278,
+    0.00166195057536
+   ],
+   "dp_pa": [
+    52688.1456954,
+    49223.2450331,
+    45151.986755,
+    40994.1059603,
+    37269.3377483,
+    31205.7615894,
+    25661.9205298,
+    19598.3443709,
+    12755.1655629,
+    4699.27152318
+   ],
+   "power_w": [
+    83.0171256559,
+    101.117659669,
+    113.263045942,
+    122.28302674,
+    128.764680916,
+    135.257448954,
+    139.852003784,
+    143.350736549,
+    145.269964752,
+    146.115128625
+   ],
+   "h_m": [
+    5.380546,
+    5.026708,
+    4.610949,
+    4.186343,
+    3.805968,
+    3.186752,
+    2.620611,
+    2.001395,
+    1.302565,
+    0.479893
+   ],
+   "npshr_m": null,
+   "speed_rpm": null,
+   "provenance": {
+    "source_1": {
+     "name": "Modelica Buildings Library (LBNL)",
+     "record_url": "https://raw.githubusercontent.com/lbl-srg/modelica-buildings/master/Buildings/Fluid/Movers/Data/Pumps/Wilo/TopS30slash5.mo",
+     "licence": "BSD-3-Clause",
+     "licence_url": "https://raw.githubusercontent.com/lbl-srg/modelica-buildings/master/Buildings/legal.html",
+     "licence_statement_url": "https://raw.githubusercontent.com/lbl-srg/modelica-buildings/master/README.md"
+    },
+    "source_2": {
+     "name": "AixLib (RWTH Aachen)",
+     "record_url": "https://raw.githubusercontent.com/RWTH-EBC/AixLib/main/AixLib/Fluid/Movers/Data/Pumps/Wilo/TopS30slash5.mo",
+     "licence": "BSD-3-Clause"
+    },
+    "manufacturer_datasheet_cited_in_source": "http://productfinder.wilo.com/en/COM/product/00000000000296670002003a/fc_product_datasheet",
+    "retrieved": "2026-12-06",
+    "agreement": "the two fetched records print identical arrays (compared 2026-12-06)",
+    "npshr": "no published NPSHr curve in the two sources, so no NPSHr value is stored"
+   }
+  },
+  {
+   "id": "wilo-tops-40-10",
+   "record": "TopS40slash10",
+   "name": "Wilo-Top-S 40/10",
+   "name_ar": "ويلو توب-إس 40/10",
+   "family": "TopS",
+   "curve_status": "published",
+   "n_points": 9,
+   "q_m3s": [
+    2.29252636405e-05,
+    0.00110041265475,
+    0.00221610881858,
+    0.00334708849152,
+    0.00417239798258,
+    0.0048448723827,
+    0.00537979520098,
+    0.00605991135565,
+    0.00625859697387
+   ],
+   "dp_pa": [
+    98785.5232361,
+    97106.6860151,
+    91320.1257409,
+    79370.6856694,
+    66042.1923274,
+    53051.3974809,
+    40227.5679296,
+    25353.7625039,
+    20566.1680722
+   ],
+   "power_w": [
+    432.950095719,
+    492.916811695,
+    565.94308364,
+    630.111524164,
+    658.215613383,
+    671.6839839,
+    676.925957128,
+    671.543363813,
+    668.661679135
+   ],
+   "h_m": [
+    10.088039,
+    9.916595,
+    9.325668,
+    8.105383,
+    6.744269,
+    5.417641,
+    4.108064,
+    2.589142,
+    2.10023
+   ],
+   "npshr_m": null,
+   "speed_rpm": null,
+   "provenance": {
+    "source_1": {
+     "name": "Modelica Buildings Library (LBNL)",
+     "record_url": "https://raw.githubusercontent.com/lbl-srg/modelica-buildings/master/Buildings/Fluid/Movers/Data/Pumps/Wilo/TopS40slash10.mo",
+     "licence": "BSD-3-Clause",
+     "licence_url": "https://raw.githubusercontent.com/lbl-srg/modelica-buildings/master/Buildings/legal.html",
+     "licence_statement_url": "https://raw.githubusercontent.com/lbl-srg/modelica-buildings/master/README.md"
+    },
+    "source_2": {
+     "name": "AixLib (RWTH Aachen)",
+     "record_url": "https://raw.githubusercontent.com/RWTH-EBC/AixLib/main/AixLib/Fluid/Movers/Data/Pumps/Wilo/TopS40slash10.mo",
+     "licence": "BSD-3-Clause"
+    },
+    "manufacturer_datasheet_cited_in_source": "http://productfinder.wilo.com/en/COM/product/000000120001ad890001003a/fc_product_datasheet",
+    "retrieved": "2026-12-06",
+    "agreement": "the two fetched records print identical arrays (compared 2026-12-06)",
+    "npshr": "no published NPSHr curve in the two sources, so no NPSHr value is stored"
+   }
+  },
+  {
+   "id": "wilo-tops-40-7",
+   "record": "TopS40slash7",
+   "name": "Wilo-Top-S 40/7",
+   "name_ar": "ويلو توب-إس 40/7",
+   "family": "TopS",
+   "curve_status": "published",
+   "n_points": 11,
+   "q_m3s": [
+    9.97406742472e-07,
+    0.000621384400559,
+    0.00113006183922,
+    0.00162078595651,
+    0.00206961899062,
+    0.00244663873928,
+    0.0029074406543,
+    0.00330241372432,
+    0.00375723119888,
+    0.00418212647117,
+    0.00466686614802
+   ],
+   "dp_pa": [
+    70951.3953488,
+    69946.0659263,
+    67225.7989228,
+    63706.4291679,
+    59843.4165588,
+    54951.3185253,
+    48807.3201536,
+    42775.1388251,
+    34577.6798464,
+    26835.4759718,
+    17270.2037493
+   ],
+   "power_w": [
+    254.806788065,
+    282.40881459,
+    303.06122449,
+    330.952380952,
+    347.819548872,
+    360.093167702,
+    372.657450077,
+    380.261136713,
+    386.328725038,
+    390.607012036,
+    391.047619048
+   ],
+   "h_m": [
+    7.2456,
+    7.142935,
+    6.86514,
+    6.50574,
+    6.111247,
+    5.611663,
+    4.984234,
+    4.368224,
+    3.531094,
+    2.740455,
+    1.763644
+   ],
+   "npshr_m": null,
+   "speed_rpm": null,
+   "provenance": {
+    "source_1": {
+     "name": "Modelica Buildings Library (LBNL)",
+     "record_url": "https://raw.githubusercontent.com/lbl-srg/modelica-buildings/master/Buildings/Fluid/Movers/Data/Pumps/Wilo/TopS40slash7.mo",
+     "licence": "BSD-3-Clause",
+     "licence_url": "https://raw.githubusercontent.com/lbl-srg/modelica-buildings/master/Buildings/legal.html",
+     "licence_statement_url": "https://raw.githubusercontent.com/lbl-srg/modelica-buildings/master/README.md"
+    },
+    "source_2": {
+     "name": "AixLib (RWTH Aachen)",
+     "record_url": "https://raw.githubusercontent.com/RWTH-EBC/AixLib/main/AixLib/Fluid/Movers/Data/Pumps/Wilo/TopS40slash7.mo",
+     "licence": "BSD-3-Clause"
+    },
+    "manufacturer_datasheet_cited_in_source": "http://productfinder.wilo.com/en/COM/product/000000120001ad1f0001003a/fc_product_datasheet",
+    "retrieved": "2026-12-06",
+    "agreement": "the two fetched records print identical arrays (compared 2026-12-06)",
+    "npshr": "no published NPSHr curve in the two sources, so no NPSHr value is stored"
+   }
+  },
+  {
+   "id": "wilo-veroline-50-150-4-2",
+   "record": "VeroLine50slash150dash4slash2",
+   "name": "Wilo Veroline IP-E 50/150-4/2",
+   "name_ar": "ويلو فيرولاين IP-E 50/150-4/2",
+   "family": "VeroLine",
+   "curve_status": "published",
+   "n_points": 7,
+   "q_m3s": [
+    0.0,
+    0.00277777,
+    0.00555555,
+    0.00833333,
+    0.01111111,
+    0.01388888,
+    0.01666666
+   ],
+   "dp_pa": [
+    255400.0,
+    253000.0,
+    250600.0,
+    248200.0,
+    232010.0,
+    199640.0,
+    156470.0
+   ],
+   "power_w": [
+    1607.8,
+    2235.3,
+    2862.7,
+    3529.4,
+    4078.4,
+    4392.2,
+    4666.7
+   ],
+   "h_m": [
+    26.081605,
+    25.836516,
+    25.591426,
+    25.346337,
+    23.693004,
+    20.38736,
+    15.978813
+   ],
+   "npshr_m": null,
+   "speed_rpm": null,
+   "provenance": {
+    "source_1": {
+     "name": "Modelica Buildings Library (LBNL)",
+     "record_url": "https://raw.githubusercontent.com/lbl-srg/modelica-buildings/master/Buildings/Fluid/Movers/Data/Pumps/Wilo/VeroLine50slash150dash4slash2.mo",
+     "licence": "BSD-3-Clause",
+     "licence_url": "https://raw.githubusercontent.com/lbl-srg/modelica-buildings/master/Buildings/legal.html",
+     "licence_statement_url": "https://raw.githubusercontent.com/lbl-srg/modelica-buildings/master/README.md"
+    },
+    "source_2": {
+     "name": "AixLib (RWTH Aachen)",
+     "record_url": "https://raw.githubusercontent.com/RWTH-EBC/AixLib/main/AixLib/Fluid/Movers/Data/Pumps/Wilo/VeroLine50slash150dash4slash2.mo",
+     "licence": "BSD-3-Clause"
+    },
+    "manufacturer_datasheet_cited_in_source": "http://productfinder.wilo.com/com/en/c0000002200012eb000020023/_0000004f0003f94e0001003a/product.html",
+    "retrieved": "2026-12-06",
+    "agreement": "the two fetched records print identical arrays (compared 2026-12-06)",
+    "npshr": "no published NPSHr curve in the two sources, so no NPSHr value is stored"
+   }
+  },
+  {
+   "id": "wilo-veroline-80-115-2.2-2",
+   "record": "VeroLine80slash115dash2comma2slash2",
+   "name": "Wilo Veroline IP-E 80/115-2,2/2",
+   "name_ar": "ويلو فيرولاين IP-E 80/115-2.2/2",
+   "family": "VeroLine",
+   "curve_status": "published",
+   "n_points": 8,
+   "q_m3s": [
+    0.0,
+    0.00381944444444,
+    0.00770833333333,
+    0.0111111111111,
+    0.014375,
+    0.0171527777778,
+    0.0197916666667,
+    0.0220138888889
+   ],
+   "dp_pa": [
+    157548.6,
+    150053.76,
+    139302.0,
+    127431.9,
+    113011.2,
+    97943.04,
+    76596.48,
+    57133.44
+   ],
+   "power_w": [
+    1712.23021583,
+    1939.82995422,
+    2319.7768316,
+    2599.92683819,
+    2775.17985612,
+    2815.09529219,
+    2709.57970466,
+    2571.61543492
+   ],
+   "h_m": [
+    16.08896,
+    15.323582,
+    14.225606,
+    13.013424,
+    11.540773,
+    10.002004,
+    7.82208,
+    5.834502
+   ],
+   "npshr_m": null,
+   "speed_rpm": null,
+   "provenance": {
+    "source_1": {
+     "name": "Modelica Buildings Library (LBNL)",
+     "record_url": "https://raw.githubusercontent.com/lbl-srg/modelica-buildings/master/Buildings/Fluid/Movers/Data/Pumps/Wilo/VeroLine80slash115dash2comma2slash2.mo",
+     "licence": "BSD-3-Clause",
+     "licence_url": "https://raw.githubusercontent.com/lbl-srg/modelica-buildings/master/Buildings/legal.html",
+     "licence_statement_url": "https://raw.githubusercontent.com/lbl-srg/modelica-buildings/master/README.md"
+    },
+    "source_2": {
+     "name": "AixLib (RWTH Aachen)",
+     "record_url": "https://raw.githubusercontent.com/RWTH-EBC/AixLib/main/AixLib/Fluid/Movers/Data/Pumps/Wilo/VeroLine80slash115dash2comma2slash2.mo",
+     "licence": "BSD-3-Clause"
+    },
+    "manufacturer_datasheet_cited_in_source": "http://productfinder.wilo.com/com/en/c0000002200012eb000020023/_0000001d000149e80001003a/product.html",
+    "retrieved": "2026-12-06",
+    "agreement": "the two fetched records print identical arrays (compared 2026-12-06)",
+    "npshr": "no published NPSHr curve in the two sources, so no NPSHr value is stored"
+   }
+  },
+  {
+   "id": "delta-generic-pump",
+   "record": null,
+   "name": "Delta generic pump (no curve)",
+   "name_ar": "طلمبة عامة بدون منحنى",
+   "family": "generic",
+   "curve_status": "none",
+   "n_points": 0,
+   "q_m3s": [],
+   "dp_pa": [],
+   "power_w": [],
+   "h_m": [],
+   "npshr_m": null,
+   "speed_rpm": null,
+   "curve_note_ar": "لا يوجد منحنى منشور لهذه الطلمبة العامة في أي مصدر يسمح بالتوزيع، فسُجّلت بدون منحنى ولم يُختَرع لها منحنى.",
+   "provenance": {
+    "source_1": {
+     "name": "Delta generic pump body (this program)",
+     "record_url": "",
+     "licence": "GPL-3.0-or-later"
+    },
+    "retrieved": "2026-12-06",
+    "agreement": "no curve data at all; geometry only"
+   }
+  }
+ ]
+}

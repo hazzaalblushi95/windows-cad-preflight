@@ -1,0 +1,91 @@
+{
+ "catalogue": "Delta pump catalogue",
+ "version": "1",
+ "built": "2026-12-06",
+ "data_file": "pump_catalogue_data.json",
+ "data_file_sha256": "a7c9d111f3935a628c01cdc46c27f96985c24ca7fb6481d04a00b663f97696f8",
+ "counts": {
+  "total": 19,
+  "with_published_curve": 18,
+  "without_curve": 1,
+  "curve_points_total": 161
+ },
+ "licences": [
+  {
+   "id": "BSD-3-Clause",
+   "name": "3-clause BSD license",
+   "applies_to": "the 18 Wilo pump records (data)",
+   "licence_text_file": "LICENSE-Buildings-BSD-3-Clause.txt",
+   "statement_url": "https://raw.githubusercontent.com/lbl-srg/modelica-buildings/master/README.md",
+   "full_text_url": "https://raw.githubusercontent.com/lbl-srg/modelica-buildings/master/Buildings/legal.html",
+   "copyright": "Modelica Buildings Library. Copyright (c) 1998-2026 Modelica Association, International Building Performance Simulation Association (IBPSA), The Regents of the University of California, through Lawrence Berkeley National Laboratory (subject to receipt of any required approvals from the U.S. Dept. of Energy) and contributors. All rights reserved.",
+   "obligation": "keep this notice, the conditions and the disclaimer with the data; do not use the names of the copyright holders to endorse this program"
+  },
+  {
+   "id": "GPL-3.0-or-later",
+   "name": "GNU GPL v3 or later",
+   "applies_to": "the program code of this catalogue and the generic pump entry"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Modelica Buildings Library (primary)",
+   "url": "https://raw.githubusercontent.com/lbl-srg/modelica-buildings/master/Buildings/Fluid/Movers/Data/Pumps/Wilo/",
+   "record_url_pattern": "https://raw.githubusercontent.com/lbl-srg/modelica-buildings/master/Buildings/Fluid/Movers/Data/Pumps/Wilo/<Record>.mo",
+   "licence": "BSD-3-Clause",
+   "retrieved": "2026-12-06"
+  },
+  {
+   "name": "AixLib (second agreeing source)",
+   "url": "https://raw.githubusercontent.com/RWTH-EBC/AixLib/main/AixLib/Fluid/Movers/Data/Pumps/Wilo/",
+   "record_url_pattern": "https://raw.githubusercontent.com/RWTH-EBC/AixLib/main/AixLib/Fluid/Movers/Data/Pumps/Wilo/<Record>.mo",
+   "licence": "BSD-3-Clause",
+   "retrieved": "2026-12-06"
+  }
+ ],
+ "conversion": {
+  "q": "published m3/s used unchanged",
+  "head": "h_m = dp_pa / (998.2 * 9.81)",
+  "efficiency": "computed at read time as eta = q * dp / P, labelled derived, never stored as published data"
+ },
+ "checks_performed": [
+  "every flow, pressure and power value compared between the two fetched sources; all 18 records identical",
+  "flow strictly rising and head strictly falling with flow in all 18 records (else the record would be rejected)",
+  "derived efficiency below 1.0 at every point in all 18 records",
+  "no point added, removed, interpolated or smoothed anywhere: the arrays are the published arrays"
+ ],
+ "exclusions": [
+  {
+   "item": "Wilo product-finder datasheets and manufacturer PDFs",
+   "licence": "proprietary, no redistribution grant found",
+   "reason": "not used directly; the numbers reach the catalogue only through the BSD-licensed transcription that cites them"
+  },
+  {
+   "item": "Grundfos, KSB and other manufacturer catalogues",
+   "licence": "proprietary, no redistribution grant found",
+   "reason": "excluded; not fetched into the catalogue"
+  },
+  {
+   "item": "TU Darmstadt pump catalogue",
+   "licence": "not established",
+   "reason": "the owner has not approved it and no licence was established; not contacted, not used, still open with him"
+  },
+  {
+   "item": "AixLib as an extra source of pumps",
+   "licence": "BSD-3-Clause",
+   "reason": "its 18 Wilo records are identical copies of the Buildings records, so it adds no pumps; used only as the second agreeing source"
+  },
+  {
+   "item": "Hugging Face dataset forge-synthetic-industrial (pump_twin), CC BY 4.0",
+   "licence": "CC BY 4.0",
+   "reason": "the dataset card states every measurement is fictitious and that no vendor curve is included, so it holds no real pump curve"
+  },
+  {
+   "item": "NPSHr curves",
+   "licence": "n/a",
+   "reason": "neither permitted source publishes NPSHr, so no NPSHr value is stored for any pump"
+  }
+ ],
+ "note_no_interpolation": "Where a pump has no published curve in a permitted source it is stored with curve_status \"none\" and no points. No curve was invented, interpolated or smoothed.",
+ "data_file_sha256_note": "sha256 of the UTF-8 bytes with CRLF normalised to LF, so the check holds on a Windows checkout where git writes CRLF"
+}
