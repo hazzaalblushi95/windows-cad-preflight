@@ -1,0 +1,4 @@
+installer: C:\out\CAD-Mahmoud-Zuhair-Setup-v245-pump-catalogue.exe 598903168 bytes
+installer sha256: 79F25A8BECAE76D1C16A062DDB5A97CABA752C6BC05538FF81CE2723C83AA0EA
+setup exit 0
+bin: C:\DeltaTest\bin
