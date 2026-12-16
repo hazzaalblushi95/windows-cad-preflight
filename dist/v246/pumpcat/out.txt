@@ -1,0 +1,8 @@
+{"ok": true, "steps": {"load_manifest": true, "transcription": true, "no_curve_labelled": true, "place": true, "roundtrip": true, "dxf_export": true, "selection": true, "fit_evidence": true, "ui": true}, "error": ""}
+Recompute......
+						(100 %)									Recompute......
+						(100 %)									Recompute......
+						(100 %)									Importing project files......
+						(50 %)							(100 %)									Postprocessing......
+						(100 %)									Recompute......
+						(100 %)									

@@ -1,0 +1,1061 @@
+{
+ "tag": "build-1920x1080",
+ "stages": [
+  {
+   "stage": "startup",
+   "screen": [
+    1920,
+    1080
+   ],
+   "work_area": [
+    1920,
+    1040
+   ],
+   "window": [
+    60,
+    0,
+    1800,
+    1040
+   ],
+   "client": [
+    1800,
+    1009
+   ],
+   "window_inside_work_area": true,
+   "minimum_hint": [
+    423,
+    354
+   ],
+   "minimum_size": [
+    480,
+    360
+   ],
+   "maximized": false,
+   "font_point_size": 9.0,
+   "menu_bar_width": 534,
+   "menu_bar_edge": 533,
+   "menu_titles": [
+    "&File",
+    "تحرير",
+    "&View",
+    "&Tools",
+    "الماكرو",
+    "رسم تخطيطي",
+    "تصميم القطع",
+    "النوافذ",
+    "مساعدة"
+   ],
+   "folded_toolbars": [],
+   "toolbars": [
+    {
+     "name": "File",
+     "size": [
+      115,
+      39
+     ],
+     "minimum": [
+      60,
+      39
+     ],
+     "icon": 24,
+     "actions": 3
+    },
+    {
+     "name": "Edit",
+     "size": [
+      163,
+      39
+     ],
+     "minimum": [
+      72,
+      39
+     ],
+     "icon": 24,
+     "actions": 4
+    },
+    {
+     "name": "Workbench",
+     "size": [
+      231,
+      39
+     ],
+     "minimum": [
+      231,
+      30
+     ],
+     "icon": 24,
+     "actions": 1
+    },
+    {
+     "name": "View",
+     "size": [
+      1291,
+      39
+     ],
+     "minimum": [
+      60,
+      39
+     ],
+     "icon": 24,
+     "actions": 9
+    },
+    {
+     "name": "Structure",
+     "size": [
+      209,
+      39
+     ],
+     "minimum": [
+      60,
+      39
+     ],
+     "icon": 24,
+     "actions": 5
+    },
+    {
+     "name": "Help",
+     "size": [
+      47,
+      39
+     ],
+     "minimum": [
+      47,
+      39
+     ],
+     "icon": 24,
+     "actions": 1
+    },
+    {
+     "name": "Part Design Helper Features",
+     "size": [
+      1544,
+      39
+     ],
+     "minimum": [
+      60,
+      39
+     ],
+     "icon": 24,
+     "actions": 6
+    },
+    {
+     "name": "Part Design Modeling Features",
+     "size": [
+      539,
+      39
+     ],
+     "minimum": [
+      60,
+      39
+     ],
+     "icon": 24,
+     "actions": 16
+    },
+    {
+     "name": "Part Design Dress-Up Features",
+     "size": [
+      149,
+      39
+     ],
+     "minimum": [
+      60,
+      39
+     ],
+     "icon": 24,
+     "actions": 4
+    },
+    {
+     "name": "Part Design Transformation Features",
+     "size": [
+      149,
+      39
+     ],
+     "minimum": [
+      60,
+      39
+     ],
+     "icon": 24,
+     "actions": 4
+    },
+    {
+     "name": "DeltaIdentifiersToolbar",
+     "size": [
+      963,
+      39
+     ],
+     "minimum": [
+      87,
+      31
+     ],
+     "icon": 24,
+     "actions": 2
+    }
+   ],
+   "docks": [
+    {
+     "name": "Model",
+     "geometry": [
+      0,
+      138,
+      260,
+      840
+     ],
+     "minimum": [
+      150,
+      185
+     ],
+     "floating": false
+    }
+   ],
+   "problems": []
+  },
+  {
+   "stage": "workbench",
+   "screen": [
+    1920,
+    1080
+   ],
+   "work_area": [
+    1920,
+    1040
+   ],
+   "window": [
+    60,
+    0,
+    1800,
+    1040
+   ],
+   "client": [
+    1800,
+    1009
+   ],
+   "window_inside_work_area": true,
+   "minimum_hint": [
+    860,
+    338
+   ],
+   "minimum_size": [
+    480,
+    360
+   ],
+   "maximized": false,
+   "font_point_size": 9.0,
+   "menu_bar_width": 332,
+   "menu_bar_edge": 331,
+   "menu_titles": [
+    "&File",
+    "تحرير",
+    "&View",
+    "&Tools",
+    "قوائم البرنامج",
+    "مساعدة"
+   ],
+   "folded_toolbars": [
+    "تحرير",
+    "بيئة العمل",
+    "البنية",
+    "مساعدة",
+    "الميكانيكا",
+    "مكتبة القطع",
+    "حسابات هندسية",
+    "حسابات الكابلات",
+    "مساند الأنابيب",
+    "لوحات التحكم",
+    "رسم أيزومتري",
+    "تصدير DXF",
+    "دليل الاستخدام",
+    "فتح DWG",
+    "استيراد المنحنيات",
+    "تصدير DWG",
+    "إعادة توجيه الأسلاك",
+    "مكتبة الرموز",
+    "شبكات المواسير",
+    "تصدير الشبكة"
+   ],
+   "toolbars": [
+    {
+     "name": "File",
+     "size": [
+      115,
+      39
+     ],
+     "minimum": [
+      60,
+      39
+     ],
+     "icon": 24,
+     "actions": 3
+    },
+    {
+     "name": "View",
+     "size": [
+      1685,
+      39
+     ],
+     "minimum": [
+      60,
+      39
+     ],
+     "icon": 24,
+     "actions": 9
+    },
+    {
+     "name": "DeltaIdentifiersToolbar",
+     "size": [
+      146,
+      31
+     ],
+     "minimum": [
+      87,
+      31
+     ],
+     "icon": 24,
+     "actions": 2
+    },
+    {
+     "name": "الرسم",
+     "size": [
+      176,
+      31
+     ],
+     "minimum": [
+      109,
+      31
+     ],
+     "icon": 24,
+     "actions": 2
+    },
+    {
+     "name": "المشروع",
+     "size": [
+      560,
+      31
+     ],
+     "minimum": [
+      125,
+      31
+     ],
+     "icon": 24,
+     "actions": 5
+    },
+    {
+     "name": "المواسير",
+     "size": [
+      405,
+      31
+     ],
+     "minimum": [
+      111,
+      31
+     ],
+     "icon": 24,
+     "actions": 4
+    },
+    {
+     "name": "الكهرباء",
+     "size": [
+      220,
+      31
+     ],
+     "minimum": [
+      104,
+      31
+     ],
+     "icon": 24,
+     "actions": 4
+    },
+    {
+     "name": "وصلات ثلاثية الأبعاد",
+     "size": [
+      168,
+      31
+     ],
+     "minimum": [
+      168,
+      31
+     ],
+     "icon": 24,
+     "actions": 6
+    },
+    {
+     "name": "المعدات والمسارات",
+     "size": [
+      125,
+      31
+     ],
+     "minimum": [
+      125,
+      31
+     ],
+     "icon": 24,
+     "actions": 9
+    },
+    {
+     "name": "القلاووظ (الأسنان)",
+     "size": [
+      395,
+      31
+     ],
+     "minimum": [
+      217,
+      31
+     ],
+     "icon": 24,
+     "actions": 2
+    },
+    {
+     "name": "التجميع",
+     "size": [
+      297,
+      31
+     ],
+     "minimum": [
+      188,
+      31
+     ],
+     "icon": 24,
+     "actions": 2
+    },
+    {
+     "name": "فحص التجميع",
+     "size": [
+      289,
+      31
+     ],
+     "minimum": [
+      161,
+      31
+     ],
+     "icon": 24,
+     "actions": 2
+    },
+    {
+     "name": "رسم تفجيري والخامة",
+     "size": [
+      303,
+      31
+     ],
+     "minimum": [
+      172,
+      31
+     ],
+     "icon": 24,
+     "actions": 2
+    },
+    {
+     "name": "كتالوج الطلمبات",
+     "size": [
+      516,
+      31
+     ],
+     "minimum": [
+      122,
+      31
+     ],
+     "icon": 24,
+     "actions": 2
+    }
+   ],
+   "docks": [
+    {
+     "name": "Model",
+     "geometry": [
+      0,
+      122,
+      260,
+      856
+     ],
+     "minimum": [
+      150,
+      185
+     ],
+     "floating": false
+    }
+   ],
+   "problems": []
+  },
+  {
+   "stage": "drafting",
+   "screen": [
+    1920,
+    1080
+   ],
+   "work_area": [
+    1920,
+    1040
+   ],
+   "window": [
+    60,
+    0,
+    1800,
+    1040
+   ],
+   "client": [
+    1800,
+    1009
+   ],
+   "window_inside_work_area": true,
+   "minimum_hint": [
+    860,
+    338
+   ],
+   "minimum_size": [
+    480,
+    360
+   ],
+   "maximized": false,
+   "font_point_size": 9.0,
+   "menu_bar_width": 332,
+   "menu_bar_edge": 331,
+   "menu_titles": [
+    "&File",
+    "تحرير",
+    "&View",
+    "&Tools",
+    "قوائم البرنامج",
+    "مساعدة"
+   ],
+   "folded_toolbars": [
+    "تحرير",
+    "بيئة العمل",
+    "البنية",
+    "مساعدة",
+    "الميكانيكا",
+    "مكتبة القطع",
+    "حسابات هندسية",
+    "حسابات الكابلات",
+    "مساند الأنابيب",
+    "لوحات التحكم",
+    "رسم أيزومتري",
+    "تصدير DXF",
+    "دليل الاستخدام",
+    "فتح DWG",
+    "استيراد المنحنيات",
+    "تصدير DWG",
+    "إعادة توجيه الأسلاك",
+    "مكتبة الرموز",
+    "شبكات المواسير",
+    "تصدير الشبكة"
+   ],
+   "toolbars": [
+    {
+     "name": "File",
+     "size": [
+      115,
+      39
+     ],
+     "minimum": [
+      60,
+      39
+     ],
+     "icon": 24,
+     "actions": 3
+    },
+    {
+     "name": "View",
+     "size": [
+      1685,
+      39
+     ],
+     "minimum": [
+      60,
+      39
+     ],
+     "icon": 24,
+     "actions": 9
+    },
+    {
+     "name": "DeltaIdentifiersToolbar",
+     "size": [
+      146,
+      31
+     ],
+     "minimum": [
+      87,
+      31
+     ],
+     "icon": 24,
+     "actions": 2
+    },
+    {
+     "name": "الرسم",
+     "size": [
+      176,
+      31
+     ],
+     "minimum": [
+      109,
+      31
+     ],
+     "icon": 24,
+     "actions": 2
+    },
+    {
+     "name": "المشروع",
+     "size": [
+      560,
+      31
+     ],
+     "minimum": [
+      125,
+      31
+     ],
+     "icon": 24,
+     "actions": 5
+    },
+    {
+     "name": "المواسير",
+     "size": [
+      405,
+      31
+     ],
+     "minimum": [
+      111,
+      31
+     ],
+     "icon": 24,
+     "actions": 4
+    },
+    {
+     "name": "الكهرباء",
+     "size": [
+      220,
+      31
+     ],
+     "minimum": [
+      104,
+      31
+     ],
+     "icon": 24,
+     "actions": 4
+    },
+    {
+     "name": "وصلات ثلاثية الأبعاد",
+     "size": [
+      168,
+      31
+     ],
+     "minimum": [
+      168,
+      31
+     ],
+     "icon": 24,
+     "actions": 6
+    },
+    {
+     "name": "المعدات والمسارات",
+     "size": [
+      125,
+      31
+     ],
+     "minimum": [
+      125,
+      31
+     ],
+     "icon": 24,
+     "actions": 9
+    },
+    {
+     "name": "القلاووظ (الأسنان)",
+     "size": [
+      395,
+      31
+     ],
+     "minimum": [
+      217,
+      31
+     ],
+     "icon": 24,
+     "actions": 2
+    },
+    {
+     "name": "التجميع",
+     "size": [
+      297,
+      31
+     ],
+     "minimum": [
+      188,
+      31
+     ],
+     "icon": 24,
+     "actions": 2
+    },
+    {
+     "name": "فحص التجميع",
+     "size": [
+      289,
+      31
+     ],
+     "minimum": [
+      161,
+      31
+     ],
+     "icon": 24,
+     "actions": 2
+    },
+    {
+     "name": "رسم تفجيري والخامة",
+     "size": [
+      303,
+      31
+     ],
+     "minimum": [
+      172,
+      31
+     ],
+     "icon": 24,
+     "actions": 2
+    },
+    {
+     "name": "كتالوج الطلمبات",
+     "size": [
+      516,
+      31
+     ],
+     "minimum": [
+      122,
+      31
+     ],
+     "icon": 24,
+     "actions": 2
+    }
+   ],
+   "docks": [
+    {
+     "name": "Model",
+     "geometry": [
+      0,
+      122,
+      260,
+      856
+     ],
+     "minimum": [
+      150,
+      185
+     ],
+     "floating": false
+    },
+    {
+     "name": "DeltaDraftingPanel",
+     "geometry": [
+      1400,
+      122,
+      400,
+      856
+     ],
+     "minimum": [
+      280,
+      86
+     ],
+     "floating": false
+    }
+   ],
+   "problems": []
+  },
+  {
+   "stage": "electrical",
+   "screen": [
+    1920,
+    1080
+   ],
+   "work_area": [
+    1920,
+    1040
+   ],
+   "window": [
+    60,
+    0,
+    1800,
+    1040
+   ],
+   "client": [
+    1800,
+    1009
+   ],
+   "window_inside_work_area": true,
+   "minimum_hint": [
+    860,
+    338
+   ],
+   "minimum_size": [
+    480,
+    360
+   ],
+   "maximized": false,
+   "font_point_size": 9.0,
+   "menu_bar_width": 332,
+   "menu_bar_edge": 331,
+   "menu_titles": [
+    "&File",
+    "تحرير",
+    "&View",
+    "&Tools",
+    "قوائم البرنامج",
+    "مساعدة"
+   ],
+   "folded_toolbars": [
+    "تحرير",
+    "بيئة العمل",
+    "البنية",
+    "مساعدة",
+    "الميكانيكا",
+    "مكتبة القطع",
+    "حسابات هندسية",
+    "حسابات الكابلات",
+    "مساند الأنابيب",
+    "لوحات التحكم",
+    "رسم أيزومتري",
+    "تصدير DXF",
+    "دليل الاستخدام",
+    "فتح DWG",
+    "استيراد المنحنيات",
+    "تصدير DWG",
+    "إعادة توجيه الأسلاك",
+    "مكتبة الرموز",
+    "شبكات المواسير",
+    "تصدير الشبكة"
+   ],
+   "toolbars": [
+    {
+     "name": "File",
+     "size": [
+      115,
+      39
+     ],
+     "minimum": [
+      60,
+      39
+     ],
+     "icon": 24,
+     "actions": 3
+    },
+    {
+     "name": "View",
+     "size": [
+      1685,
+      39
+     ],
+     "minimum": [
+      60,
+      39
+     ],
+     "icon": 24,
+     "actions": 9
+    },
+    {
+     "name": "DeltaIdentifiersToolbar",
+     "size": [
+      146,
+      31
+     ],
+     "minimum": [
+      87,
+      31
+     ],
+     "icon": 24,
+     "actions": 2
+    },
+    {
+     "name": "الرسم",
+     "size": [
+      176,
+      31
+     ],
+     "minimum": [
+      109,
+      31
+     ],
+     "icon": 24,
+     "actions": 2
+    },
+    {
+     "name": "المشروع",
+     "size": [
+      560,
+      31
+     ],
+     "minimum": [
+      125,
+      31
+     ],
+     "icon": 24,
+     "actions": 5
+    },
+    {
+     "name": "المواسير",
+     "size": [
+      405,
+      31
+     ],
+     "minimum": [
+      111,
+      31
+     ],
+     "icon": 24,
+     "actions": 4
+    },
+    {
+     "name": "الكهرباء",
+     "size": [
+      220,
+      31
+     ],
+     "minimum": [
+      104,
+      31
+     ],
+     "icon": 24,
+     "actions": 4
+    },
+    {
+     "name": "وصلات ثلاثية الأبعاد",
+     "size": [
+      168,
+      31
+     ],
+     "minimum": [
+      168,
+      31
+     ],
+     "icon": 24,
+     "actions": 6
+    },
+    {
+     "name": "المعدات والمسارات",
+     "size": [
+      125,
+      31
+     ],
+     "minimum": [
+      125,
+      31
+     ],
+     "icon": 24,
+     "actions": 9
+    },
+    {
+     "name": "القلاووظ (الأسنان)",
+     "size": [
+      395,
+      31
+     ],
+     "minimum": [
+      217,
+      31
+     ],
+     "icon": 24,
+     "actions": 2
+    },
+    {
+     "name": "التجميع",
+     "size": [
+      297,
+      31
+     ],
+     "minimum": [
+      188,
+      31
+     ],
+     "icon": 24,
+     "actions": 2
+    },
+    {
+     "name": "فحص التجميع",
+     "size": [
+      289,
+      31
+     ],
+     "minimum": [
+      161,
+      31
+     ],
+     "icon": 24,
+     "actions": 2
+    },
+    {
+     "name": "رسم تفجيري والخامة",
+     "size": [
+      303,
+      31
+     ],
+     "minimum": [
+      172,
+      31
+     ],
+     "icon": 24,
+     "actions": 2
+    },
+    {
+     "name": "كتالوج الطلمبات",
+     "size": [
+      516,
+      31
+     ],
+     "minimum": [
+      122,
+      31
+     ],
+     "icon": 24,
+     "actions": 2
+    }
+   ],
+   "docks": [
+    {
+     "name": "DeltaElectricalPanel",
+     "geometry": [
+      -780,
+      -586,
+      280,
+      86
+     ],
+     "minimum": [
+      280,
+      86
+     ],
+     "floating": false
+    },
+    {
+     "name": "Model",
+     "geometry": [
+      0,
+      122,
+      260,
+      856
+     ],
+     "minimum": [
+      150,
+      185
+     ],
+     "floating": false
+    },
+    {
+     "name": "DeltaDraftingPanel",
+     "geometry": [
+      1400,
+      122,
+      400,
+      830
+     ],
+     "minimum": [
+      280,
+      86
+     ],
+     "floating": false
+    }
+   ],
+   "problems": []
+  }
+ ],
+ "shots": [
+  "C:\\seed\\ui-build-1920x1080-startup.jpg",
+  "C:\\seed\\ui-build-1920x1080-electrical.jpg"
+ ],
+ "warnings": [],
+ "verdict": {
+  "stages": 4,
+  "bad_stages": [],
+  "ok": true,
+  "warnings": 0
+ }
+}

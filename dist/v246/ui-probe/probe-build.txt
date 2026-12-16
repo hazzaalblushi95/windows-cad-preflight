@@ -1,0 +1,8 @@
+app: C:\DeltaTest\bin\freecad.exe
+display modes: 640x480,800x600,1024x768,1152x864,1280x720,1280x800,1280x1024,1366x768,1440x900,1600x900,1600x1200,1680x1050,1920x1080
+case build-1366x768 requested 1366x768 set_rc=0 desktop=1366x768 waited=34s verdict=ok
+case build-1280x720 requested 1280x720 set_rc=0 desktop=1280x720 waited=28s verdict=ok
+case build-1920x1080 requested 1920x1080 set_rc=0 desktop=1920x1080 waited=30s verdict=ok
+case build-2560x1440 requested 2560x1440 set_rc=-2 desktop=1920x1080 waited=28s verdict=ok
+case build-1024x768 requested 1024x768 set_rc=0 desktop=1024x768 waited=28s verdict=ok
+SUMMARY build cases=5 not_ok=0

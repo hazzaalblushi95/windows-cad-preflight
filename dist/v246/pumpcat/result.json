@@ -1,0 +1,141 @@
+{
+ "done": true,
+ "steps": {
+  "load_manifest": {
+   "ok": true,
+   "detail": {
+    "records": 19,
+    "with_curve": 18,
+    "points": 161,
+    "licences": [
+     "BSD-3-Clause"
+    ],
+    "bad_provenance": [],
+    "manifest_sha_matches": true,
+    "shipped_sha_normalised": "a7c9d111f3935a628c01cdc46c27f96985c24ca7fb6481d04a00b663f97696f8",
+    "shipped_sha_raw_bytes": "8a51c401f5c13fd51efbb66e373bac59794960bd0c28784f4c164ed4d0cc2600",
+    "licence_file_bytes": 4500
+   }
+  },
+  "transcription": {
+   "ok": true,
+   "detail": {
+    "points_checked": 161,
+    "worst_head_conversion_error_m": 4.959207919874586e-07,
+    "worst_derived_efficiency": 0.7660630016290557,
+    "problems": []
+   }
+  },
+  "no_curve_labelled": {
+   "ok": true,
+   "detail": {
+    "points": 0,
+    "candidate_keys": [
+     "catalogue_id",
+     "curve_status",
+     "name",
+     "note",
+     "points"
+    ],
+    "candidate_points": 0,
+    "selection_note_arabic": true
+   }
+  },
+  "place": {
+   "ok": true,
+   "detail": {
+    "label": "Wilo Stratos 80/1-12 | 4 x 3",
+    "volume_mm3": 60586619.3,
+    "solids": 1,
+    "curve_points_on_object": 9,
+    "points_equal_published": true,
+    "licence": "BSD-3-Clause",
+    "source": "https://raw.githubusercontent.com/lbl-srg/modelica-buildings/master/Buildings/Fluid/Movers/Data/Pumps/Wilo/Stratos80slash1to12.mo",
+    "body": "pump_generic"
+   }
+  },
+  "roundtrip": {
+   "ok": true,
+   "detail": {
+    "file_bytes": 27040,
+    "points_after_reopen": 9,
+    "volume_after_reopen_mm3": 60586619.3
+   }
+  },
+  "dxf_export": {
+   "ok": true,
+   "detail": {
+    "objects": 1,
+    "solids": 1,
+    "entities": {
+     "front": 28,
+     "top": 29,
+     "right": 23
+    },
+    "bytes": {
+     "front": 9976,
+     "top": 10370,
+     "right": 8564
+    }
+   }
+  },
+  "selection": {
+   "ok": true,
+   "detail": {
+    "pumps_covering_duty": 4,
+    "candidates": 4,
+    "with_operating_point": 4,
+    "best": "Wilo Cronoline-IL 80/220-4/4",
+    "best_id": "wilo-cronoline-il-80-220-4-4",
+    "best_q_op_l_s": 19.86,
+    "best_h_op_m": 13.77,
+    "operating_points_inside_published_range": 3,
+    "curve_end_guard_consistent": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "covers_just_inside_end": true,
+    "covers_just_past_end": false,
+    "candidate_points_equal_published": true
+   }
+  },
+  "fit_evidence": {
+   "ok": true,
+   "detail": {
+    "worst_relative_over_all_pumps": 0.0921,
+    "per_pump": {
+     "wilo-cronoline-il-80-220-4-4": 0.0083,
+     "wilo-stratos-25-1-4": 0.0056,
+     "wilo-stratos-25-1-6": 0.0116,
+     "wilo-stratos-25-1-8": 0.0266,
+     "wilo-stratos-30-1-4": 0.0056,
+     "wilo-stratos-30-1-8": 0.0266,
+     "wilo-stratos-32-1-12": 0.0157,
+     "wilo-stratos-40-1-12": 0.0256,
+     "wilo-stratos-40-1-8": 0.018,
+     "wilo-stratos-50-1-12": 0.0436,
+     "wilo-stratos-80-1-12": 0.0921,
+     "wilo-tops-25-10": 0.0209,
+     "wilo-tops-30-10": 0.0209,
+     "wilo-tops-30-5": 0.0095,
+     "wilo-tops-40-10": 0.0361,
+     "wilo-tops-40-7": 0.0312,
+     "wilo-veroline-50-150-4-2": 0.024,
+     "wilo-veroline-80-115-2.2-2": 0.0339
+    }
+   }
+  },
+  "ui": {
+   "ok": true,
+   "detail": {
+    "rows": 19,
+    "font": "Segoe UI",
+    "png_bytes": 66490,
+    "columns": 7
+   }
+  }
+ },
+ "ok": true
+}

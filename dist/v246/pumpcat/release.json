@@ -1,0 +1,13 @@
+{
+ "tag": "standalone-v21-r75",
+ "asset": "CAD-Mahmoud-Zuhair-Setup-v246-screen-fit.exe",
+ "built_file": "CAD-Mahmoud-Zuhair-Setup-v246.exe",
+ "byte_size": 598913978,
+ "release_id": "484881959",
+ "create_http": "201",
+ "asset_http": "201",
+ "sha256": "805ae37ba327446abb03c8753e91c35bcedeb638c9a1bb88455e5383fd8dd725",
+ "md5": "ae7169f8d231a01581bd915f0e721958",
+ "gate": "run 49810737210, the same file was installed and gated in that job",
+ "note": "unsigned and experimental; not certified"
+}
