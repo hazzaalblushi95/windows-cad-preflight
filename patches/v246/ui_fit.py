@@ -3,14 +3,18 @@
 
 The program reads the work area of the screen it is on when it starts, keeps
 the main window inside that area, scales toolbar icons and the interface font
-to the space that is actually there, and gives the dock panels a scroll area
-so a short or narrow screen scrolls instead of clipping. No geometry,
-calculation, drawing or export code is touched here.
+to the space that is actually there, folds the long toolbar rows away when the
+screen is short or narrow (every command stays in its menu), and gives the dock
+panels a scroll area so a small screen scrolls instead of clipping.
+
+No geometry, calculation, drawing or export code is touched here.
 """
 from PySide import QtCore, QtWidgets
 
 _BASE_POINT = [None]
 _HOOKED = [False]
+_KEEP = ('الرسم', 'المشروع', 'المواسير', 'الكهرباء')
+_FOLDED = []
 
 
 def main_window():
@@ -53,7 +57,7 @@ def is_tiny(avail=None):
 
 def is_small(avail=None):
     avail = work_area() if avail is None else avail
-    return avail.width() < 1280 or avail.height() < 760
+    return avail.width() < 1440 or avail.height() < 860
 
 
 def scroll(inner):
@@ -106,6 +110,52 @@ def fit_dialog(dialog, width=None, height=None, avail=None):
     return dialog
 
 
+def _is_addon_bar(bar):
+    title = bar.windowTitle() or ''
+    name = bar.objectName() or ''
+    if 'Identifiers' in name:
+        return False
+    if 'Delta' in name:
+        return True
+    for char in title:
+        if '\u0600' <= char <= '\u06ff':
+            return True
+    return False
+
+
+def fit_toolbars(mw=None, avail=None):
+    """On a small screen keep a few toolbar rows and fold the rest away.
+
+    Every Delta command also sits in its own menu, so folding a toolbar row
+    never hides a command; the toolbar context menu brings a row back.
+    """
+    mw = main_window() if mw is None else mw
+    if mw is None:
+        return []
+    avail = work_area(mw) if avail is None else avail
+    small = is_small(avail)
+    for bar in list(_FOLDED):
+        try:
+            if (not small) or ((bar.windowTitle() or '') in _KEEP):
+                bar.setVisible(True)
+                _FOLDED.remove(bar)
+        except RuntimeError:
+            _FOLDED.remove(bar)
+    for bar in mw.findChildren(QtWidgets.QToolBar):
+        if not _is_addon_bar(bar):
+            continue
+        if (not small) or ((bar.windowTitle() or '') in _KEEP):
+            continue
+        try:
+            if bar.isVisible():
+                bar.setVisible(False)
+                if bar not in _FOLDED:
+                    _FOLDED.append(bar)
+        except RuntimeError:
+            pass
+    return [b.windowTitle() for b in _FOLDED]
+
+
 def scale_ui(mw=None, avail=None):
     """Icons and interface font follow the space that is there."""
     mw = main_window() if mw is None else mw
@@ -122,7 +172,7 @@ def scale_ui(mw=None, avail=None):
         if _BASE_POINT[0] is None:
             _BASE_POINT[0] = app.font().pointSizeF()
         base = _BASE_POINT[0] if _BASE_POINT[0] > 0 else 9.0
-        factor = 1.0 if avail.width() >= 1440 and avail.height() >= 860 else (0.9 if not is_tiny(avail) else 0.8)
+        factor = 1.0 if avail.width() >= 1600 and avail.height() >= 900 else (0.9 if not is_tiny(avail) else 0.8)
         want = max(8.0, min(base, base * factor))
         font = app.font()
         if abs(font.pointSizeF() - want) > 0.25:
@@ -152,7 +202,6 @@ def fit_window(mw=None):
         y = max(avail.top(), min(frame.y(), avail.top() + ah - frame.height()))
         if (x, y) != (frame.x(), frame.y()):
             mw.move(x, y)
-    scale_ui(mw, avail)
     frame = mw.frameGeometry()
     return {'available': [aw, ah],
             'window': [frame.x(), frame.y(), frame.width(), frame.height()],
@@ -160,12 +209,18 @@ def fit_window(mw=None):
 
 
 def apply(*args):
-    return fit_window()
+    mw = main_window()
+    if mw is None:
+        return None
+    avail = work_area(mw)
+    fit_toolbars(mw, avail)
+    scale_ui(mw, avail)
+    return fit_window(mw)
 
 
 def schedule_fit():
     """Re-apply after FreeCAD restores its own geometry and toolbars."""
-    for delay in (0, 400, 1500, 4000):
+    for delay in (0, 400, 1500, 4000, 8000):
         QtCore.QTimer.singleShot(delay, apply)
 
 

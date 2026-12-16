@@ -15,17 +15,8 @@ import os
 import shutil
 import sys
 
-TOOLBARS_OLD = """        self.appendToolbar('\u0627\u0644\u0631\u0633\u0645',['Delta_DraftingEditor','Delta_MeasureSelection'])
-        self.appendToolbar('\u0627\u0644\u0645\u0634\u0631\u0648\u0639',['Delta_NewProject','Delta_ProjectCheck','Delta_Demo','Delta_UpdatePiping','Delta_Sheets'])
-        self.appendToolbar('\u0627\u0644\u0645\u0648\u0627\u0633\u064a\u0631',['Delta_Pipe','Delta_Elbow','Delta_RouteFromPath','Delta_Quantities'])
-        self.appendToolbar('\u0627\u0644\u0643\u0647\u0631\u0628\u0627\u0621',['Delta_ElectricalEditor','Delta_Device','Delta_Connect','Delta_Netlist'])
-        self.appendToolbar('\u0627\u0644\u0645\u064a\u0643\u0627\u0646\u064a\u0643\u0627',['Delta_Assembly'])
-        self.appendMenu('\u062f\u0644\u062a\u0627',commands)"""
-
-TOOLBARS_NEW = """        self.appendToolbar('\u062f\u0644\u062a\u0627',['Delta_NewProject','Delta_DraftingEditor','Delta_Pipe','Delta_Elbow','Delta_ElectricalEditor','Delta_MeasureSelection','Delta_ProjectCheck','Delta_Demo'])
-        self.appendToolbar('\u062f\u0644\u062a\u0627 2',['Delta_RouteFromPath','Delta_Quantities','Delta_UpdatePiping','Delta_Sheets','Delta_Device','Delta_Connect','Delta_Netlist','Delta_Assembly'])
-        self.appendMenu('\u062f\u0644\u062a\u0627',commands)
-        ui_fit.schedule_fit()"""
+MENU_OLD = "        self.appendMenu('\u0628\u0631\u0646\u0627\u0645\u062c CAD \u0644\u0644\u0645\u0647\u0646\u062f\u0633 \u0645\u062d\u0645\u0648\u062f \u0632\u0647\u064a\u0631',commands)"
+MENU_NEW = MENU_OLD + "\n        ui_fit.schedule_fit()"
 
 DOCK_PANEL_OLD = "area=QtWidgets.QWidget();self.setWidget(area)"
 DOCK_PANEL_NEW = "area=QtWidgets.QWidget();self.setWidget(ui_fit.scroll(area))"
@@ -52,22 +43,20 @@ IMPORT_DOCK = "from PySide import QtCore,QtWidgets\n"
 PLAN = {
     'gui.py': [
         (IMPORT_GUI, IMPORT_GUI + IMPORT_NEW),
-        (TOOLBARS_OLD, TOOLBARS_NEW),
+        (MENU_OLD, MENU_NEW),
         ('dialog.resize(940,500)', 'ui_fit.fit_dialog(dialog,940,500)'),
         ('dialog.resize(760,min(700,150+len(values)*30))', 'ui_fit.fit_dialog(dialog,760,min(700,150+len(values)*30))'),
     ],
     'panel.py': [
         (IMPORT_DOCK, IMPORT_DOCK + IMPORT_NEW),
-        (DOCK_PANEL_OLD, DOCK_PANEL_NEW),
         (MINMAX_OLD, MINMAX_NEW),
         ('dialog.resize(740,460)', 'ui_fit.fit_dialog(dialog,740,460)'),
-        (PANEL_TAIL_OLD, PANEL_TAIL_NEW),
     ],
     'drafting_panel.py': [
         (IMPORT_DOCK, IMPORT_DOCK + IMPORT_NEW),
         (DOCK_DRAFT_OLD, DOCK_DRAFT_NEW),
         (MINMAX_OLD, MINMAX_NEW),
-        (DRAFT_TAIL_OLD, DRAFT_TAIL_NEW),
+        ('resizeDocks([panel],[400]', 'resizeDocks([panel],[ui_fit.dock_width()]'),
     ],
 }
 
