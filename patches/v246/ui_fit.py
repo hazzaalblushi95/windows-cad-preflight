@@ -2,10 +2,10 @@
 """Runtime screen fit for the Delta workbench (interface only).
 
 The program reads the work area of the screen it is on when it starts, keeps
-the main window inside that area, folds the long toolbar rows and the long menu
-bar into reachable groups when the screen is short or narrow, scales toolbar
-icons and the interface font to the space that is there, and gives the dock
-panels a scroll area so a small screen scrolls instead of clipping.
+the main window inside that area, folds toolbar rows and addon menus that do
+not fit into reachable groups, scales toolbar icons and the interface font to
+the space that is there, and gives the dock panels a scroll area so a small
+screen scrolls instead of clipping.
 
 No geometry, calculation, drawing or export code is touched here.
 """
@@ -15,8 +15,14 @@ _BASE_POINT = [None]
 _HOOKED = [False]
 _KEEP = ('الرسم', 'المشروع', 'المواسير', 'الكهرباء')
 _FOLDED = []
-_CORE_MENUS = [None]
+_CORE_MENU_TITLES = [None]
 _HOLDER = [None]
+
+STANDARD_MENU_TITLES = (
+    'file', 'edit', 'view', 'tools', 'macro', 'windows', 'help', 'workbench',
+    'ملف', 'تحرير', 'عرض', 'أدوات', 'ماكرو', 'نوافذ', 'مساعدة',
+    'بيئة العمل', 'البنية', 'تحرير الأدوات',
+)
 
 
 def main_window():
@@ -125,62 +131,89 @@ def _is_addon_bar(bar):
     return False
 
 
+def _row_width(mw):
+    total = 0
+    for bar in mw.findChildren(QtWidgets.QToolBar):
+        try:
+            if bar.isVisible():
+                total += bar.minimumSizeHint().width()
+        except RuntimeError:
+            pass
+    return total
+
+
 def fit_toolbars(mw=None, avail=None):
-    """On a small screen keep a few toolbar rows and fold the rest away.
+    """Fold addon toolbar rows until the row of toolbars fits the work area.
 
     Every Delta command also sits in its own menu, so folding a toolbar row
-    never hides a command; the toolbar context menu brings a row back, and a
-    row the user folded himself is never re-opened behind his back.
+    never hides a command; the toolbar context menu brings a row back.
     """
     mw = main_window() if mw is None else mw
     if mw is None:
         return []
     avail = work_area(mw) if avail is None else avail
-    small = is_small(avail)
+    budget = int(avail.width() * 0.96)
     for bar in list(_FOLDED):
         try:
-            if (not small) or ((bar.windowTitle() or '') in _KEEP):
-                bar.setVisible(True)
-                _FOLDED.remove(bar)
+            bar.setVisible(True)
         except RuntimeError:
-            _FOLDED.remove(bar)
+            pass
+        _FOLDED.remove(bar)
+    total = _row_width(mw)
+    if total <= budget:
+        return []
     for bar in mw.findChildren(QtWidgets.QToolBar):
+        if total <= budget:
+            break
         if not _is_addon_bar(bar):
             continue
-        if (not small) or ((bar.windowTitle() or '') in _KEEP):
+        if (bar.windowTitle() or '') in _KEEP:
             continue
         try:
-            if bar.isVisible():
-                bar.setVisible(False)
-                if bar not in _FOLDED:
-                    _FOLDED.append(bar)
+            if not bar.isVisible():
+                continue
+            width = bar.minimumSizeHint().width()
+            bar.setVisible(False)
+            _FOLDED.append(bar)
+            total -= width
         except RuntimeError:
             pass
     return [b.windowTitle() for b in _FOLDED]
 
 
+def _plain(title):
+    return (title or '').replace('&', '').strip().lower()
+
+
+def _is_core_menu_title(title):
+    plain = _plain(title)
+    if plain in STANDARD_MENU_TITLES:
+        return True
+    return plain in (_CORE_MENU_TITLES[0] or set())
+
+
 def snapshot_menus(mw=None):
-    """Remember the menus that belong to FreeCAD itself, before the addon adds any."""
+    """Remember the menu titles that belong to FreeCAD itself."""
     mw = main_window() if mw is None else mw
     if mw is None or mw.menuBar() is None:
         return 0
-    ids = set()
+    titles = set()
     for action in mw.menuBar().actions():
-        menu = action.menu()
-        if menu is not None:
-            ids.add(id(menu))
-    _CORE_MENUS[0] = ids
-    return len(ids)
+        if action.menu() is not None:
+            titles.add(_plain(action.text()))
+    _CORE_MENU_TITLES[0] = titles
+    return len(titles)
 
 
 def fit_menus(mw=None, avail=None):
     """When the menu bar is wider than the window, group the addon menus.
 
     Each addon menu keeps its name and its commands; they move one level down
-    into a single group so no menu title is cut off at the edge.
+    into a single group so no menu title is cut off at the edge. FreeCAD's own
+    menus stay where they are.
     """
     mw = main_window() if mw is None else mw
-    if mw is None or mw.menuBar() is None or _CORE_MENUS[0] is None:
+    if mw is None or mw.menuBar() is None or _CORE_MENU_TITLES[0] is None:
         return []
     avail = work_area(mw) if avail is None else avail
     bar = mw.menuBar()
@@ -191,29 +224,27 @@ def fit_menus(mw=None, avail=None):
         except RuntimeError:
             holder = None
             _HOLDER[0] = None
+    addon = [a for a in bar.actions()
+             if a.menu() is not None and a.menu() is not holder and not _is_core_menu_title(a.text())]
     if holder is None and bar.sizeHint().width() <= max(360, int(avail.width() * 0.72)):
         return []
-    addon = [a for a in bar.actions() if a.menu() is not None and id(a.menu()) not in _CORE_MENUS[0]]
     if holder is None:
         if len(addon) < 2:
             return []
         holder = QtWidgets.QMenu('قوائم البرنامج', bar)
         _HOLDER[0] = holder
-        first = addon[0]
-        bar.insertMenu(first, holder)
+        bar.insertMenu(addon[0], holder)
     for action in addon:
         menu = action.menu()
-        if menu is None:
-            continue
-        if holder.findChildren(QtWidgets.QMenu).count(menu) == 0:
+        if menu is not None:
             holder.addMenu(menu)
     for action in list(bar.actions()):
         menu = action.menu()
         if menu is None or menu is holder:
             continue
-        if id(menu) not in _CORE_MENUS[0]:
+        if not _is_core_menu_title(action.text()):
             bar.removeAction(action)
-    return [m.title() for m in holder.findChildren(QtWidgets.QMenu)]
+    return [a.text() for a in holder.actions() if a.menu() is not None]
 
 
 def scale_ui(mw=None, avail=None):
