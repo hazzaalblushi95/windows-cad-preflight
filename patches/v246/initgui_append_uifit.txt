@@ -1,0 +1,9 @@
+try:
+    from DeltaEngineering import ui_fit
+    ui_fit.install()
+except Exception as _delta_ui_fit_error:
+    try:
+        import FreeCAD
+        FreeCAD.Console.PrintWarning('Delta screen fit did not start: %s\n' % _delta_ui_fit_error)
+    except Exception:
+        pass
