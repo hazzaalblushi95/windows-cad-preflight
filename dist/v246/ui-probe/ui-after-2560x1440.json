@@ -13,26 +13,39 @@
    ],
    "window": [
     60,
-    20,
+    0,
     1800,
-    1031
+    1040
    ],
    "client": [
     1800,
-    1000
+    1009
    ],
-   "window_inside_work_area": false,
+   "window_inside_work_area": true,
    "minimum_hint": [
     423,
     354
    ],
    "minimum_size": [
-    423,
-    354
+    480,
+    360
    ],
    "maximized": false,
    "font_point_size": 9.0,
    "menu_bar_width": 534,
+   "menu_bar_edge": 533,
+   "menu_titles": [
+    "&File",
+    "تحرير",
+    "&View",
+    "&Tools",
+    "الماكرو",
+    "رسم تخطيطي",
+    "تصميم القطع",
+    "النوافذ",
+    "مساعدة"
+   ],
+   "folded_toolbars": [],
    "toolbars": [
     {
      "name": "File",
@@ -185,7 +198,7 @@
       0,
       138,
       260,
-      831
+      840
      ],
      "minimum": [
       150,
@@ -194,9 +207,7 @@
      "floating": false
     }
    ],
-   "problems": [
-    "window 1800x1031 at 60,20 does not fit the work area 1920x1040"
-   ]
+   "problems": []
   },
   {
    "stage": "workbench",
@@ -210,26 +221,31 @@
    ],
    "window": [
     60,
-    20,
-    3564,
-    1031
+    0,
+    1800,
+    1040
    ],
    "client": [
-    3564,
-    1000
+    1800,
+    1009
    ],
-   "window_inside_work_area": false,
+   "window_inside_work_area": true,
    "minimum_hint": [
     3370,
     377
    ],
    "minimum_size": [
-    3370,
-    377
+    480,
+    360
    ],
    "maximized": false,
    "font_point_size": 9.0,
-   "menu_bar_width": 2383,
+   "menu_bar_width": 87,
+   "menu_bar_edge": 86,
+   "menu_titles": [
+    "قوائم البرنامج"
+   ],
+   "folded_toolbars": [],
    "toolbars": [
     {
      "name": "File",
@@ -273,7 +289,7 @@
     {
      "name": "View",
      "size": [
-      3055,
+      1291,
       39
      ],
      "minimum": [
@@ -299,7 +315,7 @@
     {
      "name": "Help",
      "size": [
-      3355,
+      1591,
       39
      ],
      "minimum": [
@@ -312,7 +328,7 @@
     {
      "name": "DeltaIdentifiersToolbar",
      "size": [
-      146,
+      87,
       31
      ],
      "minimum": [
@@ -325,7 +341,7 @@
     {
      "name": "الرسم",
      "size": [
-      176,
+      109,
       31
      ],
      "minimum": [
@@ -338,7 +354,7 @@
     {
      "name": "المشروع",
      "size": [
-      193,
+      125,
       31
      ],
      "minimum": [
@@ -599,7 +615,7 @@
      "name": "المعدات والمسارات",
      "size": [
       125,
-      31
+      39
      ],
      "minimum": [
       125,
@@ -663,7 +679,7 @@
     {
      "name": "كتالوج الطلمبات",
      "size": [
-      2280,
+      516,
       31
      ],
      "minimum": [
@@ -681,7 +697,7 @@
       0,
       161,
       260,
-      808
+      817
      ],
      "minimum": [
       150,
@@ -690,10 +706,7 @@
      "floating": false
     }
    ],
-   "problems": [
-    "window 3564x1031 at 60,20 does not fit the work area 1920x1040",
-    "window cannot shrink into the work area: needs 3370x377, work area 1920x1040"
-   ]
+   "problems": []
   },
   {
    "stage": "drafting",
@@ -707,26 +720,31 @@
    ],
    "window": [
     60,
-    20,
-    3564,
-    1031
+    0,
+    1800,
+    1040
    ],
    "client": [
-    3564,
-    1000
+    1800,
+    1009
    ],
-   "window_inside_work_area": false,
+   "window_inside_work_area": true,
    "minimum_hint": [
     3370,
     377
    ],
    "minimum_size": [
-    3370,
-    377
+    480,
+    360
    ],
    "maximized": false,
    "font_point_size": 9.0,
-   "menu_bar_width": 2383,
+   "menu_bar_width": 87,
+   "menu_bar_edge": 86,
+   "menu_titles": [
+    "قوائم البرنامج"
+   ],
+   "folded_toolbars": [],
    "toolbars": [
     {
      "name": "File",
@@ -770,7 +788,7 @@
     {
      "name": "View",
      "size": [
-      3055,
+      1291,
       39
      ],
      "minimum": [
@@ -796,7 +814,7 @@
     {
      "name": "Help",
      "size": [
-      3355,
+      1591,
       39
      ],
      "minimum": [
@@ -809,7 +827,7 @@
     {
      "name": "DeltaIdentifiersToolbar",
      "size": [
-      146,
+      87,
       31
      ],
      "minimum": [
@@ -822,7 +840,7 @@
     {
      "name": "الرسم",
      "size": [
-      176,
+      109,
       31
      ],
      "minimum": [
@@ -835,7 +853,7 @@
     {
      "name": "المشروع",
      "size": [
-      193,
+      125,
       31
      ],
      "minimum": [
@@ -1096,7 +1114,7 @@
      "name": "المعدات والمسارات",
      "size": [
       125,
-      31
+      39
      ],
      "minimum": [
       125,
@@ -1160,7 +1178,7 @@
     {
      "name": "كتالوج الطلمبات",
      "size": [
-      2280,
+      516,
       31
      ],
      "minimum": [
@@ -1178,7 +1196,7 @@
       0,
       161,
       260,
-      808
+      817
      ],
      "minimum": [
       150,
@@ -1189,22 +1207,19 @@
     {
      "name": "DeltaDraftingPanel",
      "geometry": [
-      3164,
+      1400,
       161,
       400,
-      808
+      817
      ],
      "minimum": [
-      350,
+      280,
       86
      ],
      "floating": false
     }
    ],
-   "problems": [
-    "window 3564x1031 at 60,20 does not fit the work area 1920x1040",
-    "window cannot shrink into the work area: needs 3370x377, work area 1920x1040"
-   ]
+   "problems": []
   },
   {
    "stage": "electrical",
@@ -1218,26 +1233,31 @@
    ],
    "window": [
     60,
-    20,
-    3564,
-    1031
+    0,
+    1800,
+    1040
    ],
    "client": [
-    3564,
-    1000
+    1800,
+    1009
    ],
-   "window_inside_work_area": false,
+   "window_inside_work_area": true,
    "minimum_hint": [
     3370,
     377
    ],
    "minimum_size": [
-    3370,
-    377
+    480,
+    360
    ],
    "maximized": false,
    "font_point_size": 9.0,
-   "menu_bar_width": 2383,
+   "menu_bar_width": 87,
+   "menu_bar_edge": 86,
+   "menu_titles": [
+    "قوائم البرنامج"
+   ],
+   "folded_toolbars": [],
    "toolbars": [
     {
      "name": "File",
@@ -1281,7 +1301,7 @@
     {
      "name": "View",
      "size": [
-      3055,
+      1291,
       39
      ],
      "minimum": [
@@ -1307,7 +1327,7 @@
     {
      "name": "Help",
      "size": [
-      3355,
+      1591,
       39
      ],
      "minimum": [
@@ -1320,7 +1340,7 @@
     {
      "name": "DeltaIdentifiersToolbar",
      "size": [
-      146,
+      87,
       31
      ],
      "minimum": [
@@ -1333,7 +1353,7 @@
     {
      "name": "الرسم",
      "size": [
-      176,
+      109,
       31
      ],
      "minimum": [
@@ -1346,7 +1366,7 @@
     {
      "name": "المشروع",
      "size": [
-      193,
+      125,
       31
      ],
      "minimum": [
@@ -1607,7 +1627,7 @@
      "name": "المعدات والمسارات",
      "size": [
       125,
-      31
+      39
      ],
      "minimum": [
       125,
@@ -1671,7 +1691,7 @@
     {
      "name": "كتالوج الطلمبات",
      "size": [
-      2280,
+      516,
       31
      ],
      "minimum": [
@@ -1686,13 +1706,13 @@
     {
      "name": "DeltaElectricalPanel",
      "geometry": [
-      -850,
+      -780,
       -586,
-      350,
+      280,
       86
      ],
      "minimum": [
-      350,
+      280,
       86
      ],
      "floating": false
@@ -1703,7 +1723,7 @@
       0,
       161,
       260,
-      808
+      817
      ],
      "minimum": [
       150,
@@ -1714,22 +1734,19 @@
     {
      "name": "DeltaDraftingPanel",
      "geometry": [
-      3164,
+      1400,
       161,
       400,
-      782
+      791
      ],
      "minimum": [
-      350,
+      280,
       86
      ],
      "floating": false
     }
    ],
-   "problems": [
-    "window 3564x1031 at 60,20 does not fit the work area 1920x1040",
-    "window cannot shrink into the work area: needs 3370x377, work area 1920x1040"
-   ]
+   "problems": []
   }
  ],
  "shots": [
@@ -1739,13 +1756,8 @@
  "warnings": [],
  "verdict": {
   "stages": 4,
-  "bad_stages": [
-   "startup",
-   "workbench",
-   "drafting",
-   "electrical"
-  ],
-  "ok": false,
+  "bad_stages": [],
+  "ok": true,
   "warnings": 0
  }
 }

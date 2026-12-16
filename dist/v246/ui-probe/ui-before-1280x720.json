@@ -33,6 +33,19 @@
    "maximized": false,
    "font_point_size": 9.0,
    "menu_bar_width": 534,
+   "menu_bar_edge": 533,
+   "menu_titles": [
+    "&File",
+    "تحرير",
+    "&View",
+    "&Tools",
+    "الماكرو",
+    "رسم تخطيطي",
+    "تصميم القطع",
+    "النوافذ",
+    "مساعدة"
+   ],
+   "folded_toolbars": [],
    "toolbars": [
     {
      "name": "File",
@@ -230,6 +243,38 @@
    "maximized": false,
    "font_point_size": 9.0,
    "menu_bar_width": 2383,
+   "menu_bar_edge": 2382,
+   "menu_titles": [
+    "&File",
+    "تحرير",
+    "&View",
+    "&Tools",
+    "الماكرو",
+    "برنامج CAD للمهندس محمود زهير",
+    "مكتبة القطع",
+    "حسابات هندسية",
+    "حسابات الكابلات",
+    "مساند الأنابيب",
+    "لوحات التحكم",
+    "رسم أيزومتري",
+    "تصدير DXF",
+    "دليل الاستخدام",
+    "فتح DWG",
+    "تصدير",
+    "إعادة توجيه الأسلاك",
+    "مكتبة الرموز",
+    "شبكات المواسير",
+    "تصدير الشبكة",
+    "وصلات ثلاثية الأبعاد",
+    "المعدات والمسارات",
+    "القلاووظ (الأسنان)",
+    "التجميع",
+    "فحص التجميع",
+    "رسم تفجيري والخامة",
+    "النوافذ",
+    "مساعدة"
+   ],
+   "folded_toolbars": [],
    "toolbars": [
     {
      "name": "File",
@@ -692,7 +737,7 @@
    ],
    "problems": [
     "window 2872x711 at 0,0 does not fit the work area 1280x680",
-    "window cannot shrink into the work area: needs 2678x377, work area 1280x680"
+    "window cannot shrink into the work area: its minimum is 2678x377, work area 1280x680"
    ]
   },
   {
@@ -727,6 +772,38 @@
    "maximized": false,
    "font_point_size": 9.0,
    "menu_bar_width": 2383,
+   "menu_bar_edge": 2382,
+   "menu_titles": [
+    "&File",
+    "تحرير",
+    "&View",
+    "&Tools",
+    "الماكرو",
+    "برنامج CAD للمهندس محمود زهير",
+    "مكتبة القطع",
+    "حسابات هندسية",
+    "حسابات الكابلات",
+    "مساند الأنابيب",
+    "لوحات التحكم",
+    "رسم أيزومتري",
+    "تصدير DXF",
+    "دليل الاستخدام",
+    "فتح DWG",
+    "تصدير",
+    "إعادة توجيه الأسلاك",
+    "مكتبة الرموز",
+    "شبكات المواسير",
+    "تصدير الشبكة",
+    "وصلات ثلاثية الأبعاد",
+    "المعدات والمسارات",
+    "القلاووظ (الأسنان)",
+    "التجميع",
+    "فحص التجميع",
+    "رسم تفجيري والخامة",
+    "النوافذ",
+    "مساعدة"
+   ],
+   "folded_toolbars": [],
    "toolbars": [
     {
      "name": "File",
@@ -1203,7 +1280,7 @@
    ],
    "problems": [
     "window 2872x711 at 0,0 does not fit the work area 1280x680",
-    "window cannot shrink into the work area: needs 2678x377, work area 1280x680"
+    "window cannot shrink into the work area: its minimum is 2678x377, work area 1280x680"
    ]
   },
   {
@@ -1238,6 +1315,38 @@
    "maximized": false,
    "font_point_size": 9.0,
    "menu_bar_width": 2383,
+   "menu_bar_edge": 2382,
+   "menu_titles": [
+    "&File",
+    "تحرير",
+    "&View",
+    "&Tools",
+    "الماكرو",
+    "برنامج CAD للمهندس محمود زهير",
+    "مكتبة القطع",
+    "حسابات هندسية",
+    "حسابات الكابلات",
+    "مساند الأنابيب",
+    "لوحات التحكم",
+    "رسم أيزومتري",
+    "تصدير DXF",
+    "دليل الاستخدام",
+    "فتح DWG",
+    "تصدير",
+    "إعادة توجيه الأسلاك",
+    "مكتبة الرموز",
+    "شبكات المواسير",
+    "تصدير الشبكة",
+    "وصلات ثلاثية الأبعاد",
+    "المعدات والمسارات",
+    "القلاووظ (الأسنان)",
+    "التجميع",
+    "فحص التجميع",
+    "رسم تفجيري والخامة",
+    "النوافذ",
+    "مساعدة"
+   ],
+   "folded_toolbars": [],
    "toolbars": [
     {
      "name": "File",
@@ -1728,7 +1837,7 @@
    ],
    "problems": [
     "window 2872x711 at 0,0 does not fit the work area 1280x680",
-    "window cannot shrink into the work area: needs 2678x377, work area 1280x680"
+    "window cannot shrink into the work area: its minimum is 2678x377, work area 1280x680"
    ]
   }
  ],
