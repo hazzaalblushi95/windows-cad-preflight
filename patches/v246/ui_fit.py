@@ -2,9 +2,9 @@
 """Runtime screen fit for the Delta workbench (interface only).
 
 The program reads the work area of the screen it is on when it starts, keeps
-the main window inside that area, scales toolbar icons and the interface font
-to the space that is actually there, folds the long toolbar rows away when the
-screen is short or narrow (every command stays in its menu), and gives the dock
+the main window inside that area, folds the long toolbar rows and the long menu
+bar into reachable groups when the screen is short or narrow, scales toolbar
+icons and the interface font to the space that is there, and gives the dock
 panels a scroll area so a small screen scrolls instead of clipping.
 
 No geometry, calculation, drawing or export code is touched here.
@@ -15,6 +15,8 @@ _BASE_POINT = [None]
 _HOOKED = [False]
 _KEEP = ('الرسم', 'المشروع', 'المواسير', 'الكهرباء')
 _FOLDED = []
+_CORE_MENUS = [None]
+_HOLDER = [None]
 
 
 def main_window():
@@ -127,7 +129,8 @@ def fit_toolbars(mw=None, avail=None):
     """On a small screen keep a few toolbar rows and fold the rest away.
 
     Every Delta command also sits in its own menu, so folding a toolbar row
-    never hides a command; the toolbar context menu brings a row back.
+    never hides a command; the toolbar context menu brings a row back, and a
+    row the user folded himself is never re-opened behind his back.
     """
     mw = main_window() if mw is None else mw
     if mw is None:
@@ -154,6 +157,63 @@ def fit_toolbars(mw=None, avail=None):
         except RuntimeError:
             pass
     return [b.windowTitle() for b in _FOLDED]
+
+
+def snapshot_menus(mw=None):
+    """Remember the menus that belong to FreeCAD itself, before the addon adds any."""
+    mw = main_window() if mw is None else mw
+    if mw is None or mw.menuBar() is None:
+        return 0
+    ids = set()
+    for action in mw.menuBar().actions():
+        menu = action.menu()
+        if menu is not None:
+            ids.add(id(menu))
+    _CORE_MENUS[0] = ids
+    return len(ids)
+
+
+def fit_menus(mw=None, avail=None):
+    """When the menu bar is wider than the window, group the addon menus.
+
+    Each addon menu keeps its name and its commands; they move one level down
+    into a single group so no menu title is cut off at the edge.
+    """
+    mw = main_window() if mw is None else mw
+    if mw is None or mw.menuBar() is None or _CORE_MENUS[0] is None:
+        return []
+    avail = work_area(mw) if avail is None else avail
+    bar = mw.menuBar()
+    holder = _HOLDER[0]
+    if holder is not None:
+        try:
+            holder.title()
+        except RuntimeError:
+            holder = None
+            _HOLDER[0] = None
+    if holder is None and bar.sizeHint().width() <= max(360, int(avail.width() * 0.72)):
+        return []
+    addon = [a for a in bar.actions() if a.menu() is not None and id(a.menu()) not in _CORE_MENUS[0]]
+    if holder is None:
+        if len(addon) < 2:
+            return []
+        holder = QtWidgets.QMenu('قوائم البرنامج', bar)
+        _HOLDER[0] = holder
+        first = addon[0]
+        bar.insertMenu(first, holder)
+    for action in addon:
+        menu = action.menu()
+        if menu is None:
+            continue
+        if holder.findChildren(QtWidgets.QMenu).count(menu) == 0:
+            holder.addMenu(menu)
+    for action in list(bar.actions()):
+        menu = action.menu()
+        if menu is None or menu is holder:
+            continue
+        if id(menu) not in _CORE_MENUS[0]:
+            bar.removeAction(action)
+    return [m.title() for m in holder.findChildren(QtWidgets.QMenu)]
 
 
 def scale_ui(mw=None, avail=None):
@@ -214,12 +274,13 @@ def apply(*args):
         return None
     avail = work_area(mw)
     fit_toolbars(mw, avail)
+    fit_menus(mw, avail)
     scale_ui(mw, avail)
     return fit_window(mw)
 
 
 def schedule_fit():
-    """Re-apply after FreeCAD restores its own geometry and toolbars."""
+    """Re-apply after FreeCAD restores its own geometry, toolbars and menus."""
     for delay in (0, 400, 1500, 4000, 8000):
         QtCore.QTimer.singleShot(delay, apply)
 
@@ -246,6 +307,7 @@ def install():
     if app is None:
         return False
     mw = main_window()
+    snapshot_menus(mw)
     _hook_screen(mw)
     schedule_fit()
     return True

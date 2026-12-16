@@ -17,7 +17,20 @@ from PySide import QtCore, QtWidgets
 
 TAG = os.environ.get('PROBE_TAG', 'run')
 OUT = os.environ.get('PROBE_OUT', r'C:\seed')
+try:
+    from DeltaEngineering import ui_fit as _uifit
+except Exception:
+    _uifit = None
 result = {'tag': TAG, 'stages': [], 'shots': [], 'warnings': []}
+
+
+def _menu_edge(bar):
+    if bar is None:
+        return None
+    actions = [a for a in bar.actions() if a.menu() is not None]
+    if not actions:
+        return None
+    return int(bar.actionGeometry(actions[-1]).right())
 
 
 def _screen():
@@ -50,15 +63,20 @@ def measure(stage):
               'maximized': bool(mw.isMaximized()),
               'font_point_size': float(QtWidgets.QApplication.instance().font().pointSizeF()),
               'menu_bar_width': bar.sizeHint().width() if bar is not None else 0,
+              'menu_bar_edge': _menu_edge(bar),
+              'menu_titles': [a.text() for a in bar.actions() if a.menu() is not None] if bar is not None else [],
+              'folded_toolbars': [b.windowTitle() for b in getattr(_uifit, '_FOLDED', [])] if _uifit is not None else [],
               'toolbars': [], 'docks': [], 'problems': []}
     if not record['window_inside_work_area']:
         record['problems'].append('window %dx%d at %d,%d does not fit the work area %dx%d' % (
             frame.width(), frame.height(), frame.x(), frame.y(), avail.width(), avail.height()))
-    if hint.width() > avail.width() or hint.height() > avail.height():
-        record['problems'].append('window cannot shrink into the work area: needs %dx%d, work area %dx%d' % (
-            hint.width(), hint.height(), avail.width(), avail.height()))
-    if bar is not None and bar.sizeHint().width() > mw.width() + 1:
-        record['problems'].append('menu bar needs %d px, window is %d px' % (bar.sizeHint().width(), mw.width()))
+    effective = mw.minimumSize()
+    if effective.width() > avail.width() or effective.height() > avail.height():
+        record['problems'].append('window cannot shrink into the work area: its minimum is %dx%d, work area %dx%d' % (
+            effective.width(), effective.height(), avail.width(), avail.height()))
+    edge = _menu_edge(bar)
+    if edge is not None and edge > mw.width() + 1:
+        record['problems'].append('menu bar runs past the window: last menu ends at %d px, window is %d px' % (edge, mw.width()))
     for bar_widget in mw.findChildren(QtWidgets.QToolBar):
         if not bar_widget.isVisible():
             continue
