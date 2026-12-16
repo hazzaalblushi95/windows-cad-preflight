@@ -1,0 +1,57 @@
+name: v246 screen fit probe (install r74, probe before, apply the patch, probe after)
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  uifit:
+    runs-on: windows-2022
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download the r74 installer and Mesa, install to C:/DeltaTest
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          New-Item -ItemType Directory C:/out -Force | Out-Null
+          gh release download standalone-v21-r74 -p 'CAD-Mahmoud-Zuhair-Setup-v245-pump-catalogue.exe' -D C:/out
+          $exe = (Get-ChildItem C:/out -Filter 'CAD-Mahmoud-Zuhair-Setup-v245-pump-catalogue.exe' | Select-Object -First 1).FullName
+          "installer: $exe $((Get-Item $exe).Length) bytes" | Tee-Object C:/seed-log.txt
+          "installer sha256: $((Get-FileHash $exe -Algorithm SHA256).Hash)" | Tee-Object -FilePath C:/seed-log.txt -Append
+          $rel = $null
+          for ($i = 0; $i -lt 5 -and -not $rel; $i++) { try { $rel = Invoke-RestMethod -Headers @{Authorization = "Bearer $env:GH_TOKEN"} https://api.github.com/repos/pal1000/mesa-dist-win/releases/latest } catch { Start-Sleep 20 } }
+          if (-not $rel) { throw 'mesa release lookup failed' }
+          $asset = $rel.assets | Where-Object { $_.name -match 'release-msvc\.7z$' } | Select-Object -First 1
+          Invoke-WebRequest $asset.browser_download_url -OutFile C:/mesa.7z
+          7z x C:/mesa.7z -oC:/mesa -y | Out-Null
+          $p = Start-Process $exe -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART','/DIR=C:\DeltaTest' -Wait -PassThru
+          "setup exit $($p.ExitCode)" | Tee-Object -FilePath C:/seed-log.txt -Append
+          if ($p.ExitCode -ne 0) { throw 'setup failed' }
+          if (-not (Test-Path C:/DeltaTest/Mod/DeltaEngineering/InitGui.py)) { throw 'addon missing after install' }
+          $bin = (Get-ChildItem C:/DeltaTest -Recurse -Filter FreeCAD.exe | Where-Object { $_.Directory.Name -eq 'bin' } | Select-Object -First 1).Directory.FullName
+          Copy-Item C:/mesa/x64/opengl32.dll $bin -Force
+          foreach ($n in 'libgallium_wgl.dll','libglapi.dll') { if (Test-Path "C:/mesa/x64/$n") { Copy-Item "C:/mesa/x64/$n" $bin -Force } }
+          "bin: $bin" | Tee-Object -FilePath C:/seed-log.txt -Append
+      - name: Probe the installed r74 app at five resolutions (before the fix)
+        shell: pwsh
+        run: pwsh -NoProfile -File patches/v246/probe_ui.ps1 -Prefix before -AllowFail
+      - name: Apply the screen fit patch to the installed app and probe again (after the fix)
+        if: always()
+        shell: pwsh
+        run: |
+          python patches/v246/apply_v246.py C:/DeltaTest/Mod/DeltaEngineering patches/v246
+          pwsh -NoProfile -File patches/v246/probe_ui.ps1 -Prefix after
+      - name: Commit the probe evidence
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p dist/v246/ui-probe
+          cp /c/seed/ui-before-* /c/seed/ui-after-* /c/seed/screen-before-* /c/seed/screen-after-* /c/seed/probe-before.txt /c/seed/probe-after.txt /c/seed-log.txt dist/v246/ui-probe/ 2>/dev/null || true
+          ls -l dist/v246/ui-probe | head -40
+          git config user.name ci
+          git config user.email ci@users.noreply.github.com
+          git add dist/v246
+          git commit -m "v246 screen fit: probe evidence from the installed r74 app before and after the interface patch" || true
+          for i in 1 2 3 4; do git pull --rebase >/dev/null 2>&1; git push >/dev/null 2>&1 && break; sleep 5; done
+          git log --oneline -1
